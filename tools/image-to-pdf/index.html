@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Images vers PDF | NexusPDF</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convertissez vos images en PDF gratuitement et en toute confidentialité. Aucune donnée ne quitte votre navigateur.">
+    
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.css">
+</head>
+<body data-theme="light">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-cube"></i>
+                <span><a href="../../index.html" style="color: inherit; text-decoration: none;">Nexus<span class="logo-highlight">PDF</span></a></span>
+            </div>
+            <div class="nav-menu">
+                <a href="../../index.html#tools" class="nav-link">Outils</a>
+                <a href="../../index.html#features" class="nav-link">Fonctionnalités</a>
+                <a href="../../index.html#how" class="nav-link">Comment ça marche</a>
+                <a href="#converter" class="nav-btn">Convertir</a>
+            </div>
+            <div class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header de l'outil -->
+    <section class="tool-header">
+        <div class="container">
+            <div class="tool-header-content">
+                <div class="tool-breadcrumb">
+                    <a href="../../index.html"><i class="fas fa-home"></i> Accueil</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <a href="../../index.html#tools">Outils</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Images vers PDF</span>
+                </div>
+                
+                <h1 class="tool-title">
+                    <i class="fas fa-file-pdf tool-title-icon"></i>
+                    Convertisseur <span class="title-gradient">Images → PDF</span>
+                </h1>
+                
+                <p class="tool-description">
+                    Transformez vos images JPG, PNG ou WebP en documents PDF en toute confidentialité.
+                    <strong class="security-badge">
+                        <i class="fas fa-shield-alt"></i> 100% client-side • Aucun téléchargement de données
+                    </strong>
+                </p>
+                
+                <div class="tool-stats">
+                    <div class="stat">
+                        <i class="fas fa-lock"></i>
+                        <div class="stat-text">Confidentiel</div>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-bolt"></i>
+                        <div class="stat-text">Instantané</div>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-infinity"></i>
+                        <div class="stat-text">Illimité</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zone principale de conversion -->
+    <main class="converter-section" id="converter">
+        <div class="container">
+            <div class="converter-grid">
+                <!-- Panneau gauche: Upload et prévisualisation -->
+                <div class="upload-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-cloud-upload-alt"></i> Ajouter des images</h3>
+                        <div class="file-count" id="fileCount">0 image(s)</div>
+                    </div>
+                    
+                    <!-- Zone de drop -->
+                    <div class="drop-zone" id="dropZone">
+                        <div class="drop-content">
+                            <i class="fas fa-images"></i>
+                            <h4>Glissez-déposez vos images ici</h4>
+                            <p>Formats supportés: JPG, PNG, WebP, GIF</p>
+                            <p class="drop-note">Taille maximale: 10 Mo par image</p>
+                            
+                            <label for="fileInput" class="btn primary drop-btn">
+                                <i class="fas fa-folder-open"></i> Sélectionner des images
+                            </label>
+                            <input type="file" id="fileInput" accept="image/*" multiple style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <!-- Liste des images -->
+                    <div class="images-list" id="imagesList">
+                        <!-- Les images seront ajoutées ici dynamiquement -->
+                    </div>
+                    
+                    <!-- Contrôles des images -->
+                    <div class="image-controls">
+                        <button class="btn secondary" id="clearAll">
+                            <i class="fas fa-trash"></i> Tout effacer
+                        </button>
+                        <button class="btn secondary" id="reorderBtn">
+                            <i class="fas fa-sort"></i> Réorganiser
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Panneau droit: Options et conversion -->
+                <div class="options-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-cog"></i> Options du PDF</h3>
+                    </div>
+                    
+                    <div class="options-form">
+                        <!-- Orientation -->
+                        <div class="option-group">
+                            <label><i class="fas fa-arrows-alt-h"></i> Orientation</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="orientation" value="portrait" checked>
+                                    <div class="radio-custom">
+                                        <i class="fas fa-portrait"></i>
+                                        <span>Portrait</span>
+                                    </div>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="orientation" value="landscape">
+                                    <div class="radio-custom">
+                                        <i class="fas fa-landscape"></i>
+                                        <span>Paysage</span>
+                                    </div>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="orientation" value="auto">
+                                    <div class="radio-custom">
+                                        <i class="fas fa-sync-alt"></i>
+                                        <span>Automatique</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Format de page -->
+                        <div class="option-group">
+                            <label><i class="fas fa-file-alt"></i> Format de page</label>
+                            <select id="pageFormat">
+                                <option value="a4">A4 (210 × 297 mm)</option>
+                                <option value="letter">Letter (8.5 × 11 inches)</option>
+                                <option value="a3">A3 (297 × 420 mm)</option>
+                                <option value="legal">Legal (8.5 × 14 inches)</option>
+                                <option value="custom">Personnalisé</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Options personnalisées -->
+                        <div class="option-group custom-options" id="customOptions" style="display: none;">
+                            <div class="option-row">
+                                <div class="option-col">
+                                    <label>Largeur (mm)</label>
+                                    <input type="number" id="customWidth" min="50" max="1000" value="210" step="1">
+                                </div>
+                                <div class="option-col">
+                                    <label>Hauteur (mm)</label>
+                                    <input type="number" id="customHeight" min="50" max="1000" value="297" step="1">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Marge -->
+                        <div class="option-group">
+                            <label><i class="fas fa-border-all"></i> Marge (mm)</label>
+                            <div class="slider-container">
+                                <input type="range" id="marginSlider" min="0" max="50" value="10">
+                                <div class="slider-value" id="marginValue">10 mm</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Qualité -->
+                        <div class="option-group">
+                            <label><i class="fas fa-expand-alt"></i> Qualité d'image</label>
+                            <div class="slider-container">
+                                <input type="range" id="qualitySlider" min="0.1" max="1" step="0.1" value="0.8">
+                                <div class="slider-value" id="qualityValue">80%</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Options supplémentaires -->
+                        <div class="option-group checkbox-group">
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="compressImages" checked>
+                                <span class="checkbox-custom"></span>
+                                <span class="checkbox-label">
+                                    <i class="fas fa-compress"></i> Compresser les images
+                                </span>
+                            </label>
+                            
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="addPageNumbers">
+                                <span class="checkbox-custom"></span>
+                                <span class="checkbox-label">
+                                    <i class="fas fa-sort-numeric-up"></i> Numéroter les pages
+                                </span>
+                            </label>
+                            
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="addTimestamp" checked>
+                                <span class="checkbox-custom"></span>
+                                <span class="checkbox-label">
+                                    <i class="fas fa-clock"></i> Ajouter un horodatage
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Bouton de conversion -->
+                    <div class="converter-actions">
+                        <button class="btn primary convert-btn" id="convertBtn" disabled>
+                            <i class="fas fa-magic"></i>
+                            <span class="btn-text">Convertir en PDF</span>
+                            <div class="btn-loading" style="display: none;">
+                                <div class="spinner"></div>
+                                <span>Conversion en cours...</span>
+                            </div>
+                        </button>
+                        
+                        <div class="conversion-info">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Le PDF sera généré localement dans votre navigateur</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section d'instructions -->
+    <section class="instructions-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Comment convertir vos images en PDF</h2>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <i class="fas fa-upload step-icon"></i>
+                    <h4>Importez vos images</h4>
+                    <p>Glissez-déposez ou sélectionnez vos images JPG, PNG, WebP ou GIF</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <i class="fas fa-sliders-h step-icon"></i>
+                    <h4>Ajustez les options</h4>
+                    <p>Choisissez l'orientation, le format et les marges de votre PDF</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <i class="fas fa-file-pdf step-icon"></i>
+                    <h4>Générez et téléchargez</h4>
+                    <p>Convertissez et téléchargez votre PDF en un seul clic</p>
+                </div>
+            </div>
+            
+            <div class="privacy-notice">
+                <i class="fas fa-user-shield"></i>
+                <div>
+                    <h4>Vos données sont protégées</h4>
+                    <p>Toutes les conversions sont effectuées localement dans votre navigateur. Aucune image n'est envoyée à nos serveurs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <i class="fas fa-cube"></i>
+                    <span>Nexus<span class="logo-highlight">PDF</span></span>
+                </div>
+                <p class="footer-tagline">
+                    Votre confidentialité est notre priorité.
+                </p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h5>Outils PDF</h5>
+                    <a href="../pdf-sign/index.html">Signer PDF</a>
+                    <a href="../merge-pdf/index.html">Fusionner PDF</a>
+                    <a href="../split-pdf/index.html">Séparer PDF</a>
+                    <a href="../compress-pdf/index.html">Compresser PDF</a>
+                    <a href="../pdf-to-image/index.html">PDF vers Images</a>
+                    <a href="index.html">Images vers PDF</a>
+                </div>
+                <div class="footer-column">
+                    <h5>Ressources</h5>
+                    <a href="../../index.html#features">Fonctionnalités</a>
+                    <a href="../../index.html#how">Comment ça marche</a>
+                    <a href="#">Confidentialité</a>
+                </div>
+                <div class="footer-column">
+                    <h5>Légal</h5>
+                    <a href="#">Conditions</a>
+                    <a href="#">Vie privée</a>
+                    <a href="#">Licence</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>
+                © 2026 – <strong>NexusPDF</strong>  
+                • 100% client-side • Zero-knowledge • Open Source
+            </p>
+            <p class="footer-note">
+                Conçu avec <i class="fas fa-heart"></i> pour la confidentialité numérique.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Script de navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation mobile
+            const navToggle = document.querySelector('.nav-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Changer le thème (basé sur le thème principal)
+            const theme = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-theme', theme);
+        });
+    </script>
+</body>
+</html>

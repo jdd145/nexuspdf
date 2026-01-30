@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>PDF vers Images | NexusPDF</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convertissez vos PDF en images JPG, PNG ou WebP. 100% confidentiel et sécurisé.">
+    
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="light">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-cube"></i>
+                <span><a href="../../index.html" style="color: inherit; text-decoration: none;">Nexus<span class="logo-highlight">PDF</span></a></span>
+            </div>
+            <div class="nav-menu">
+                <a href="../../index.html#tools" class="nav-link">Outils</a>
+                <a href="../../index.html#features" class="nav-link">Fonctionnalités</a>
+                <a href="../../index.html#how" class="nav-link">Comment ça marche</a>
+                <a href="#converter" class="nav-btn">Convertir</a>
+            </div>
+            <div class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header de l'outil -->
+    <section class="tool-header">
+        <div class="container">
+            <div class="tool-header-content">
+                <h1 class="tool-title">
+                    <i class="fas fa-file-image"></i>
+                    PDF vers <span class="title-gradient">Images</span>
+                </h1>
+                
+                <p class="tool-description">
+                    Convertissez les pages de vos PDF en images JPG, PNG ou WebP.
+                    <strong class="security-badge">
+                        <i class="fas fa-shield-alt"></i> Traitement 100% local
+                    </strong>
+                </p>
+                
+                <div class="conversion-stats">
+                    <div class="stat">
+                        <i class="fas fa-file-pdf"></i>
+                        <div class="stat-text">PDF → Images</div>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-images"></i>
+                        <div class="stat-text">Multiple formats</div>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-infinity"></i>
+                        <div class="stat-text">Illimité</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zone principale -->
+    <main class="converter-section" id="converter">
+        <div class="container">
+            <div class="converter-grid">
+                <!-- Panneau gauche: Upload et options -->
+                <div class="upload-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-file-upload"></i> PDF source</h3>
+                    </div>
+                    
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-content" id="uploadContent">
+                            <i class="fas fa-file-pdf"></i>
+                            <h4>Glissez-déposez votre PDF ici</h4>
+                            <p>Taille maximale: 30 Mo</p>
+                            
+                            <label for="pdfInput" class="btn primary">
+                                <i class="fas fa-folder-open"></i> Sélectionner un PDF
+                            </label>
+                            <input type="file" id="pdfInput" accept=".pdf" style="display: none;">
+                        </div>
+                        
+                        <div class="file-info" id="fileInfo" style="display: none;">
+                            <div class="file-header">
+                                <i class="fas fa-file-pdf"></i>
+                                <div class="file-details">
+                                    <h4 id="fileName"></h4>
+                                    <div class="file-size" id="fileSize"></div>
+                                </div>
+                                <button class="btn secondary small" id="changeFile">
+                                    <i class="fas fa-redo"></i> Changer
+                                </button>
+                            </div>
+                            
+                            <div class="file-preview">
+                                <div class="page-count" id="pageCount">
+                                    <i class="fas fa-copy"></i>
+                                    <span>Pages: <span id="pages">0</span></span>
+                                </div>
+                                <div class="conversion-status">
+                                    <i class="fas fa-sync-alt"></i>
+                                    <span id="statusText">Prêt à convertir</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Options de conversion -->
+                    <div class="options-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-cog"></i> Options de conversion</h3>
+                        </div>
+                        
+                        <div class="conversion-options">
+                            <!-- Format d'image -->
+                            <div class="option-group">
+                                <label><i class="fas fa-image"></i> Format d'image</label>
+                                <div class="format-options">
+                                    <div class="format-option active" data-format="jpg">
+                                        <div class="format-icon">JPG</div>
+                                        <div class="format-name">JPEG</div>
+                                        <div class="format-desc">Petite taille</div>
+                                    </div>
+                                    <div class="format-option" data-format="png">
+                                        <div class="format-icon">PNG</div>
+                                        <div class="format-name">PNG</div>
+                                        <div class="format-desc">Transparence</div>
+                                    </div>
+                                    <div class="format-option" data-format="webp">
+                                        <div class="format-icon">WEBP</div>
+                                        <div class="format-name">WebP</div>
+                                        <div class="format-desc">Optimisé</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Qualité -->
+                            <div class="option-group">
+                                <label><i class="fas fa-tachometer-alt"></i> Qualité d'image</label>
+                                <div class="slider-container">
+                                    <input type="range" id="qualitySlider" min="10" max="100" value="85">
+                                    <div class="slider-value" id="qualityValue">85%</div>
+                                </div>
+                                <div class="quality-description" id="qualityDescription">
+                                    Bon compromis qualité/taille
+                                </div>
+                            </div>
+                            
+                            <!-- Résolution -->
+                            <div class="option-group">
+                                <label><i class="fas fa-expand-alt"></i> Résolution</label>
+                                <div class="resolution-options">
+                                    <div class="resolution-option active" data-dpi="150">
+                                        <div class="resolution-name">Moyenne</div>
+                                        <div class="resolution-desc">150 DPI</div>
+                                    </div>
+                                    <div class="resolution-option" data-dpi="300">
+                                        <div class="resolution-name">Haute</div>
+                                        <div class="resolution-desc">300 DPI</div>
+                                    </div>
+                                    <div class="resolution-option" data-dpi="72">
+                                        <div class="resolution-name">Basse</div>
+                                        <div class="resolution-desc">72 DPI</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Pages à convertir -->
+                            <div class="option-group">
+                                <label><i class="fas fa-layer-group"></i> Pages à convertir</label>
+                                <div class="page-options">
+                                    <div class="page-option active" data-pages="all">
+                                        <i class="fas fa-copy"></i>
+                                        <span>Toutes les pages</span>
+                                    </div>
+                                    <div class="page-option" data-pages="range">
+                                        <i class="fas fa-list-ol"></i>
+                                        <span>Plage de pages</span>
+                                    </div>
+                                    <div class="page-option" data-pages="single">
+                                        <i class="fas fa-file"></i>
+                                        <span>Page unique</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Plage de pages -->
+                                <div class="page-range-input" id="pageRangeInput" style="display: none;">
+                                    <div class="range-fields">
+                                        <div class="range-field">
+                                            <label>De</label>
+                                            <input type="number" id="pageFrom" min="1" value="1">
+                                        </div>
+                                        <div class="range-field">
+                                            <label>À</label>
+                                            <input type="number" id="pageTo" min="1" value="1">
+                                        </div>
+                                    </div>
+                                    <div class="range-hint" id="rangeHint"></div>
+                                </div>
+                                
+                                <!-- Page unique -->
+                                <div class="single-page-input" id="singlePageInput" style="display: none;">
+                                    <div class="single-field">
+                                        <label>Page numéro</label>
+                                        <input type="number" id="pageNumber" min="1" value="1">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Options supplémentaires -->
+                            <div class="option-group">
+                                <label><i class="fas fa-sliders-h"></i> Options supplémentaires</label>
+                                <div class="additional-options">
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="addPageNumbers" checked>
+                                        <label for="addPageNumbers">
+                                            <i class="fas fa-sort-numeric-up"></i>
+                                            <span>Ajouter des numéros de page</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="addWatermark">
+                                        <label for="addWatermark">
+                                            <i class="fas fa-water"></i>
+                                            <span>Ajouter un filigrane</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="compressImages" checked>
+                                        <label for="compressImages">
+                                            <i class="fas fa-compress-alt"></i>
+                                            <span>Compresser les images</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bouton de conversion -->
+                        <div class="conversion-actions">
+                            <button class="btn primary" id="convertBtn" disabled>
+                                <i class="fas fa-sync-alt"></i>
+                                <span>Convertir en images</span>
+                                <div class="loading" style="display: none;">
+                                    <div class="spinner"></div>
+                                    <span>Conversion en cours...</span>
+                                </div>
+                            </button>
+                            <div class="action-info">
+                                <i class="fas fa-info-circle"></i>
+                                <span>Les images seront générées localement</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Panneau droit: Prévisualisation et résultats -->
+                <div class="results-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-eye"></i> Prévisualisation</h3>
+                        <div class="preview-controls">
+                            <button class="btn secondary small" id="prevPage" disabled>
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span class="page-indicator" id="pageIndicator">Page 1/1</span>
+                            <button class="btn secondary small" id="nextPage" disabled>
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-content" id="previewContent">
+                        <div class="empty-preview">
+                            <i class="fas fa-image"></i>
+                            <h4>Aucune prévisualisation</h4>
+                            <p>Chargez un PDF pour voir un aperçu</p>
+                        </div>
+                        
+                        <div class="image-preview" id="imagePreview" style="display: none;">
+                            <div class="preview-container">
+                                <img id="previewImage" alt="Aperçu">
+                                <div class="preview-overlay">
+                                    <div class="image-info">
+                                        <span id="imageFormat">Format: JPG</span>
+                                        <span id="imageSize">Taille: --</span>
+                                        <span id="imageDimensions">Dimensions: --</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="preview-actions">
+                                <button class="btn secondary" id="downloadPreview">
+                                    <i class="fas fa-download"></i>
+                                    Télécharger cette page
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Résultats de conversion -->
+                    <div class="conversion-results" id="conversionResults" style="display: none;">
+                        <div class="results-header">
+                            <h4><i class="fas fa-check-circle"></i> Conversion terminée</h4>
+                            <div class="results-summary">
+                                <span id="convertedCount">0 images générées</span>
+                            </div>
+                        </div>
+                        
+                        <div class="results-grid" id="resultsGrid">
+                            <!-- Les miniatures des images seront ajoutées ici -->
+                        </div>
+                        
+                        <div class="download-actions">
+                            <button class="btn success" id="downloadAll">
+                                <i class="fas fa-download"></i>
+                                <span>Télécharger toutes les images (ZIP)</span>
+                            </button>
+                            <button class="btn secondary" id="downloadSelected">
+                                <i class="fas fa-check-square"></i>
+                                Télécharger la sélection
+                            </button>
+                        </div>
+                        
+                        <div class="selection-controls">
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="selectAll">
+                                <label for="selectAll">
+                                    <span>Sélectionner toutes les images</span>
+                                </label>
+                            </div>
+                            <button class="btn secondary small" id="clearSelection">
+                                <i class="fas fa-times"></i>
+                                Effacer la sélection
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Informations -->
+                    <div class="info-section">
+                        <h4><i class="fas fa-lightbulb"></i> Conseils de conversion</h4>
+                        <ul class="info-list">
+                            <li>Le format JPG offre la meilleure compression</li>
+                            <li>Utilisez PNG pour préserver la transparence</li>
+                            <li>WebP offre un excellent compromis qualité/taille</li>
+                            <li>150 DPI est suffisant pour la plupart des usages</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guide d'utilisation -->
+    <section class="guide-section">
+        <div class="container">
+            <h2><i class="fas fa-graduation-cap"></i> Comment convertir vos PDF en images</h2>
+            
+            <div class="guide-steps">
+                <div class="guide-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Importez votre PDF</h4>
+                        <p>Sélectionnez le document PDF que vous souhaitez convertir en images</p>
+                    </div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Configurez les options</h4>
+                        <p>Choisissez le format, la qualité et les pages à convertir</p>
+                    </div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Convertissez et téléchargez</h4>
+                        <p>Générez les images et téléchargez-les individuellement ou en lot</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="privacy-notice">
+                <i class="fas fa-user-shield"></i>
+                <div>
+                    <h4>Confidentialité garantie</h4>
+                    <p>Toutes les conversions sont effectuées localement dans votre navigateur. Aucun document n'est envoyé à nos serveurs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <i class="fas fa-cube"></i>
+                    <span>Nexus<span class="logo-highlight">PDF</span></span>
+                </div>
+                <p class="footer-tagline">
+                    Votre confidentialité est notre priorité.
+                </p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-l"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h5>Outils PDF</h5>
+                    <a href="../pdf-sign/index.html">Signer PDF</a>
+                    <a href="../merge-pdf/index.html">Fusionner PDF</a>
+                    <a href="../split-pdf/index.html">Séparer PDF</a>
+                    <a href="../compress-pdf/index.html">Compresser PDF</a>
+                    <a href="index.html">PDF vers Images</a>
+                    <a href="../image-to-pdf/index.html">Images vers PDF</a>
+                </div>
+                <div class="footer-column">
+                    <h5>Ressources</h5>
+                    <a href="../../index.html#features">Fonctionnalités</a>
+                    <a href="../../index.html#how">Comment ça marche</a>
+                    <a href="#">Confidentialité</a>
+                </div>
+                <div class="footer-column">
+                    <h5>Légal</h5>
+                    <a href="#">Conditions</a>
+                    <a href="#">Vie privée</a>
+                    <a href="#">Licence</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>
+                © 2026 – <strong>NexusPDF</strong>  
+                • 100% client-side • Zero-knowledge • Open Source
+            </p>
+            <p class="footer-note">
+                Conçu avec <i class="fas fa-heart"></i> pour la confidentialité numérique.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Navigation mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const navToggle = document.querySelector('.nav-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Changer le thème
+            const theme = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-theme', theme);
+        });
+    </script>
+</body>
+</html>

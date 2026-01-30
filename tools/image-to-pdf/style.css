@@ -1,0 +1,687 @@
+/* Variables spécifiques à l'outil */
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary: #10b981;
+    --tool-surface: #ffffff;
+    --tool-border: #e2e8f0;
+    --tool-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --tool-radius: 16px;
+}
+
+[data-theme="dark"] {
+    --tool-surface: #1e293b;
+    --tool-border: rgba(255, 255, 255, 0.1);
+    --tool-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Header de l'outil */
+.tool-header {
+    padding: 6rem 2rem 3rem;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.tool-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+    opacity: 0.03;
+    border-radius: 50%;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tool-header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.tool-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.tool-breadcrumb a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.tool-breadcrumb a:hover {
+    color: var(--primary);
+}
+
+.tool-title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.tool-title-icon {
+    color: var(--primary);
+    font-size: 2.5rem;
+}
+
+.title-gradient {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.tool-description {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    max-width: 800px;
+    margin-bottom: 2rem;
+}
+
+.security-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--secondary);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    margin-left: 1rem;
+    font-size: 0.9rem;
+}
+
+.tool-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.stat i {
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+/* Section de conversion */
+.converter-section {
+    padding: 4rem 2rem;
+}
+
+.converter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 992px) {
+    .converter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Panneaux */
+.upload-panel,
+.options-panel {
+    background: var(--tool-surface);
+    border: 1px solid var(--tool-border);
+    border-radius: var(--tool-radius);
+    overflow: hidden;
+    box-shadow: var(--tool-shadow);
+}
+
+.panel-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--tool-border);
+    background: var(--surface-secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.3rem;
+    color: var(--text);
+}
+
+.panel-header h3 i {
+    color: var(--primary);
+}
+
+.file-count {
+    background: var(--primary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Zone de drop */
+.drop-zone {
+    padding: 3rem 2rem;
+    text-align: center;
+    border: 2px dashed var(--tool-border);
+    margin: 2rem;
+    border-radius: 12px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.drop-content i {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.drop-content h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+}
+
+.drop-content p {
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.drop-note {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.drop-btn {
+    margin-top: 1rem;
+}
+
+/* Liste des images */
+.images-list {
+    padding: 0 2rem;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.image-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--surface-secondary);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--tool-border);
+}
+
+.image-item.sortable-ghost {
+    opacity: 0.4;
+}
+
+.image-preview {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.image-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.image-name {
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.image-size {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.image-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.image-action-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.image-action-btn:hover {
+    background: var(--tool-border);
+    color: var(--text);
+}
+
+.image-action-btn.move {
+    cursor: move;
+}
+
+/* Contrôles des images */
+.image-controls {
+    padding: 1.5rem 2rem;
+    border-top: 1px solid var(--tool-border);
+    display: flex;
+    gap: 1rem;
+}
+
+/* Options */
+.options-form {
+    padding: 2rem;
+}
+
+.option-group {
+    margin-bottom: 2rem;
+}
+
+.option-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    color: var(--text);
+}
+
+.option-group label i {
+    color: var(--primary);
+}
+
+.radio-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.radio-option {
+    position: relative;
+}
+
+.radio-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.radio-custom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: var(--surface-secondary);
+    border: 2px solid var(--tool-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.radio-option input:checked + .radio-custom {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.radio-custom i {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.radio-option input:checked + .radio-custom i {
+    color: var(--primary);
+}
+
+.radio-custom span {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Sélecteur et champs */
+select, input[type="number"] {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--tool-border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+select:focus, input[type="number"]:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.option-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.option-col {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sliders */
+.slider-container {
+    position: relative;
+    padding-top: 1.5rem;
+}
+
+.slider-container input[type="range"] {
+    width: 100%;
+    height: 4px;
+    background: var(--tool-border);
+    border-radius: 2px;
+    -webkit-appearance: none;
+}
+
+.slider-container input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--primary);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.slider-value {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* Checkboxes */
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+}
+
+.checkbox-option input {
+    display: none;
+}
+
+.checkbox-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--tool-border);
+    border-radius: 4px;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.checkbox-option input:checked + .checkbox-custom {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.checkbox-option input:checked + .checkbox-custom::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 0.8rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.checkbox-label i {
+    color: var(--primary);
+}
+
+/* Actions de conversion */
+.converter-actions {
+    padding: 2rem;
+    border-top: 1px solid var(--tool-border);
+    text-align: center;
+}
+
+.convert-btn {
+    width: 100%;
+    padding: 1.2rem;
+    font-size: 1.1rem;
+    position: relative;
+}
+
+.convert-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.conversion-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.conversion-info i {
+    color: var(--secondary);
+}
+
+/* Section instructions */
+.instructions-section {
+    padding: 4rem 2rem;
+    background: var(--surface-secondary);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.section-title i {
+    color: var(--primary);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto 3rem;
+}
+
+@media (max-width: 768px) {
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.step-card {
+    background: var(--surface);
+    padding: 2rem;
+    border-radius: var(--tool-radius);
+    text-align: center;
+    border: 1px solid var(--tool-border);
+    transition: transform 0.3s;
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    background: var(--gradient);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin: 0 auto 1rem;
+}
+
+.step-icon {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.step-card h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+}
+
+.step-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.privacy-notice {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 12px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.privacy-notice i {
+    font-size: 2rem;
+    color: var(--secondary);
+    flex-shrink: 0;
+}
+
+.privacy-notice h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+}
+
+.privacy-notice p {
+    color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tool-title {
+        font-size: 2.2rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .tool-description {
+        font-size: 1rem;
+    }
+    
+    .security-badge {
+        margin-left: 0;
+        margin-top: 0.5rem;
+        display: inline-flex;
+    }
+    
+    .tool-stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .panel-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .radio-group {
+        grid-template-columns: 1fr;
+    }
+}

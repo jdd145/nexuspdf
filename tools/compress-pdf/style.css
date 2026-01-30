@@ -1,0 +1,882 @@
+/* Variables spécifiques à l'outil */
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary: #10b981;
+    --success: #059669;
+    --warning: #f59e0b;
+    --tool-surface: #ffffff;
+    --tool-border: #e2e8f0;
+    --tool-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    --tool-radius: 12px;
+}
+
+[data-theme="dark"] {
+    --tool-surface: #1e293b;
+    --tool-border: rgba(255, 255, 255, 0.1);
+    --tool-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Header de l'outil */
+.tool-header {
+    padding: 4rem 2rem 2rem;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+    position: relative;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.tool-header-content {
+    text-align: center;
+}
+
+.tool-title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.tool-title i {
+    color: var(--primary);
+}
+
+.title-gradient {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.tool-description {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+.security-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--secondary);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    margin-left: 1rem;
+    font-size: 0.9rem;
+}
+
+.compression-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.compression-stats .stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.compression-stats .stat i {
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+/* Section principale */
+.compressor-section {
+    padding: 2rem;
+}
+
+.compressor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    min-height: 700px;
+}
+
+@media (max-width: 1024px) {
+    .compressor-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Panneaux */
+.upload-panel,
+.results-panel {
+    background: var(--tool-surface);
+    border: 1px solid var(--tool-border);
+    border-radius: var(--tool-radius);
+    overflow: hidden;
+    box-shadow: var(--tool-shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header {
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--tool-border);
+    background: var(--surface-secondary);
+}
+
+.panel-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+    color: var(--text);
+}
+
+.panel-header h3 i {
+    color: var(--primary);
+}
+
+/* Zone d'upload */
+.upload-zone {
+    padding: 2rem;
+    border-bottom: 1px solid var(--tool-border);
+}
+
+.upload-content {
+    text-align: center;
+    padding: 3rem 2rem;
+    border: 2px dashed var(--tool-border);
+    border-radius: 12px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.upload-zone.dragover .upload-content {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.upload-content i {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.upload-content h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+}
+
+.upload-content p {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+/* Info fichier */
+.file-info {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.file-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.file-header i {
+    font-size: 2rem;
+    color: var(--primary);
+}
+
+.file-details {
+    flex: 1;
+}
+
+.file-details h4 {
+    font-size: 1.1rem;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    word-break: break-all;
+}
+
+.file-size {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.btn.small {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+}
+
+.file-preview {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1rem;
+    background: var(--surface-secondary);
+    border-radius: 8px;
+}
+
+.page-count,
+.quality-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.page-count i,
+.quality-indicator i {
+    color: var(--primary);
+}
+
+/* Options de compression */
+.options-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.compression-options {
+    padding: 1.5rem;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.option-group {
+    margin-bottom: 2rem;
+}
+
+.option-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    color: var(--text);
+}
+
+.option-group label i {
+    color: var(--primary);
+}
+
+/* Niveaux de compression */
+.compression-levels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.level-option {
+    padding: 1rem;
+    border: 2px solid var(--tool-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.level-option:hover {
+    border-color: var(--primary);
+}
+
+.level-option.active {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.level-name {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+}
+
+.level-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.8rem;
+}
+
+.level-bar {
+    height: 4px;
+    background: var(--surface-secondary);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--primary);
+    transition: width 0.3s;
+}
+
+/* Options avancées */
+.advanced-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 768px) {
+    .advanced-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+.checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.checkbox-option input {
+    display: none;
+}
+
+.checkbox-option label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-weight: normal;
+    margin: 0;
+}
+
+.checkbox-option label i {
+    color: var(--text-secondary);
+}
+
+.checkbox-option input:checked + label i {
+    color: var(--primary);
+}
+
+.checkbox-option input:checked + label span {
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* Contrôles d'image */
+.image-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.control label {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 500;
+    margin: 0;
+}
+
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.slider-container input[type="range"] {
+    flex: 1;
+    height: 4px;
+    background: var(--surface-secondary);
+    border-radius: 2px;
+    -webkit-appearance: none;
+}
+
+.slider-container input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--primary);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.slider-value {
+    min-width: 60px;
+    text-align: right;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* Actions de compression */
+.compress-actions {
+    padding: 1.5rem;
+    border-top: 1px solid var(--tool-border);
+    text-align: center;
+}
+
+#compressBtn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    position: relative;
+}
+
+#compressBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.action-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.action-info i {
+    color: var(--secondary);
+}
+
+/* Panel des résultats */
+.results-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.results-content {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.empty-results {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-secondary);
+}
+
+.empty-results i {
+    font-size: 3rem;
+    color: var(--tool-border);
+    margin-bottom: 1rem;
+}
+
+.empty-results h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+}
+
+/* Résultats de compression */
+.compression-results {
+    animation: fadeIn 0.5s ease;
+}
+
+/* Graphique */
+.compression-chart {
+    margin-bottom: 2rem;
+}
+
+.chart-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    height: 200px;
+    margin-bottom: 1rem;
+}
+
+.chart-bar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: height 0.5s ease;
+}
+
+.chart-bar.original {
+    background: linear-gradient(to top, #4f46e5, #6366f1);
+    border-radius: 6px 6px 0 0;
+}
+
+.chart-bar.compressed {
+    background: linear-gradient(to top, #059669, #10b981);
+    border-radius: 6px 6px 0 0;
+}
+
+.bar-label {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.bar-size {
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text);
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+.legend-color.original {
+    background: #6366f1;
+}
+
+.legend-color.compressed {
+    background: #10b981;
+}
+
+/* Statistiques */
+.compression-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--surface-secondary);
+    border-radius: 8px;
+    padding: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-icon i {
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 0.2rem;
+}
+
+/* Section téléchargement */
+.download-section {
+    background: rgba(16, 185, 129, 0.05);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.download-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.download-info i {
+    font-size: 1.5rem;
+    color: var(--success);
+}
+
+.download-info h4 {
+    font-size: 1.1rem;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+}
+
+.download-info p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.btn.success {
+    background: var(--success);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    gap: 0.5rem;
+}
+
+.btn.success:hover {
+    background: #047857;
+    transform: translateY(-2px);
+}
+
+.quality-warning {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.quality-warning i {
+    color: var(--warning);
+}
+
+/* Comparaison */
+.comparison-section {
+    margin-bottom: 2rem;
+}
+
+.comparison-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+}
+
+.comparison-section h4 i {
+    color: var(--primary);
+}
+
+.comparison-table {
+    background: var(--surface-secondary);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.comparison-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--tool-border);
+}
+
+.comparison-row:last-child {
+    border-bottom: none;
+}
+
+.comparison-label {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.comparison-original,
+.comparison-compressed {
+    text-align: center;
+    font-weight: 500;
+}
+
+.comparison-original {
+    color: var(--primary);
+}
+
+.comparison-compressed {
+    color: var(--success);
+}
+
+/* Conseils */
+.tips-section {
+    padding: 1.5rem;
+    border-top: 1px solid var(--tool-border);
+    background: var(--surface-secondary);
+}
+
+.tips-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+}
+
+.tips-section h4 i {
+    color: var(--warning);
+}
+
+.tips-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tips-list li {
+    padding: 0.3rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.tips-list li:before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+}
+
+/* Section explication */
+.explanation-section {
+    padding: 4rem 2rem;
+    background: var(--surface-secondary);
+}
+
+.explanation-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.explanation-section h2 i {
+    color: var(--primary);
+}
+
+.explanation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.explanation-card {
+    background: var(--surface);
+    border-radius: var(--tool-radius);
+    padding: 2rem;
+    text-align: center;
+    border: 1px solid var(--tool-border);
+    transition: transform 0.3s;
+}
+
+.explanation-card:hover {
+    transform: translateY(-5px);
+}
+
+.explanation-icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.explanation-icon i {
+    font-size: 2rem;
+    color: var(--primary);
+}
+
+.explanation-card h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+}
+
+.explanation-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tool-title {
+        font-size: 2.2rem;
+        flex-direction: column;
+    }
+    
+    .compression-stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .compression-levels {
+        grid-template-columns: 1fr;
+    }
+    
+    .compression-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .comparison-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .comparison-original,
+    .comparison-compressed {
+        text-align: left;
+        padding-left: 1rem;
+    }
+}

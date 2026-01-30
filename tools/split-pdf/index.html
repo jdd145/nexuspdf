@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Fractionner un PDF | NexusPDF</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Divisez vos PDF en plusieurs fichiers par page ou par plage. Traitement 100% local.">
+    
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="light">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-cube"></i>
+                <span><a href="../../index.html" style="color: inherit; text-decoration: none;">Nexus<span class="logo-highlight">PDF</span></a></span>
+            </div>
+            <div class="nav-menu">
+                <a href="../../index.html#tools" class="nav-link">Outils</a>
+                <a href="../../index.html#features" class="nav-link">Fonctionnalités</a>
+                <a href="../../index.html#how" class="nav-link">Comment ça marche</a>
+                <a href="#splitter" class="nav-btn">Fractionner</a>
+            </div>
+            <div class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header de l'outil -->
+    <section class="tool-header">
+        <div class="container">
+            <div class="tool-header-content">
+                <h1 class="tool-title">
+                    <i class="fas fa-cut"></i>
+                    Fractionner un <span class="title-gradient">PDF</span>
+                </h1>
+                
+                <p class="tool-description">
+                    Divisez vos documents PDF en plusieurs fichiers par page ou par plage.
+                    <strong class="security-badge">
+                        <i class="fas fa-shield-alt"></i> Traitement 100% local
+                    </strong>
+                </p>
+                
+                <div class="split-stats">
+                    <div class="stat">
+                        <i class="fas fa-file-export"></i>
+                        <div class="stat-text">PDF → Multiples</div>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-cogs"></i>
+                        <div class="stat-text">Mode flexible</div>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-infinity"></i>
+                        <div class="stat-text">Illimité</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zone principale -->
+    <main class="splitter-section" id="splitter">
+        <div class="container">
+            <div class="splitter-grid">
+                <!-- Panneau gauche: Upload et visualisation -->
+                <div class="upload-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-file-upload"></i> PDF source</h3>
+                    </div>
+                    
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-content" id="uploadContent">
+                            <i class="fas fa-file-pdf"></i>
+                            <h4>Glissez-déposez votre PDF ici</h4>
+                            <p>Taille maximale: 30 Mo</p>
+                            
+                            <label for="pdfInput" class="btn primary">
+                                <i class="fas fa-folder-open"></i> Sélectionner un PDF
+                            </label>
+                            <input type="file" id="pdfInput" accept=".pdf" style="display: none;">
+                        </div>
+                        
+                        <div class="file-info" id="fileInfo" style="display: none;">
+                            <div class="file-header">
+                                <i class="fas fa-file-pdf"></i>
+                                <div class="file-details">
+                                    <h4 id="fileName"></h4>
+                                    <div class="file-size" id="fileSize"></div>
+                                </div>
+                                <button class="btn secondary small" id="changeFile">
+                                    <i class="fas fa-redo"></i> Changer
+                                </button>
+                            </div>
+                            
+                            <div class="file-preview">
+                                <div class="page-count" id="pageCount">
+                                    <i class="fas fa-copy"></i>
+                                    <span>Pages: <span id="pages">0</span></span>
+                                </div>
+                                <div class="split-status">
+                                    <i class="fas fa-tasks"></i>
+                                    <span id="statusText">Prêt à fractionner</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Visualisation des pages -->
+                    <div class="pages-visualization" id="pagesVisualization" style="display: none;">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-th"></i> Visualisation des pages</h3>
+                            <div class="view-controls">
+                                <button class="btn secondary small" id="viewAll">
+                                    <i class="fas fa-eye"></i> Tout voir
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="pages-container" id="pagesContainer">
+                            <!-- Les miniatures de pages seront ajoutées ici -->
+                        </div>
+                        
+                        <div class="pages-navigation">
+                            <button class="btn secondary small" id="prevPages">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span class="pages-indicator" id="pagesIndicator">Pages 1-12</span>
+                            <button class="btn secondary small" id="nextPages">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Panneau droit: Options de fractionnement -->
+                <div class="options-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-sliders-h"></i> Options de fractionnement</h3>
+                    </div>
+                    
+                    <div class="split-options">
+                        <!-- Mode de fractionnement -->
+                        <div class="option-group">
+                            <label><i class="fas fa-cogs"></i> Mode de fractionnement</label>
+                            <div class="split-modes">
+                                <div class="mode-option active" data-mode="single">
+                                    <div class="mode-icon">
+                                        <i class="fas fa-file"></i>
+                                    </div>
+                                    <div class="mode-name">Par page</div>
+                                    <div class="mode-desc">Chaque page = 1 PDF</div>
+                                </div>
+                                <div class="mode-option" data-mode="range">
+                                    <div class="mode-icon">
+                                        <i class="fas fa-layer-group"></i>
+                                    </div>
+                                    <div class="mode-name">Par plage</div>
+                                    <div class="mode-desc">Définir des groupes</div>
+                                </div>
+                                <div class="mode-option" data-mode="custom">
+                                    <div class="mode-icon">
+                                        <i class="fas fa-puzzle-piece"></i>
+                                    </div>
+                                    <div class="mode-name">Personnalisé</div>
+                                    <div class="mode-desc">Sélection libre</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Options par page -->
+                        <div class="mode-options active" id="singleOptions">
+                            <div class="option-group">
+                                <label><i class="fas fa-file-export"></i> Options de sortie</label>
+                                <div class="output-options">
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="zipSingle" checked>
+                                        <label for="zipSingle">
+                                            <i class="fas fa-file-archive"></i>
+                                            <span>Archiver dans un ZIP</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="preserveQuality" checked>
+                                        <label for="preserveQuality">
+                                            <i class="fas fa-star"></i>
+                                            <span>Préserver la qualité</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label><i class="fas fa-font"></i> Nom des fichiers</label>
+                                <div class="naming-options">
+                                    <div class="radio-option">
+                                        <input type="radio" name="naming" id="namingOriginal" checked>
+                                        <label for="namingOriginal">
+                                            <span>Nom original + page</span>
+                                        </label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" name="naming" id="namingCustom">
+                                        <label for="namingCustom">
+                                            <span>Préfixe personnalisé</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="custom-naming" id="customNaming" style="display: none;">
+                                    <input type="text" id="filePrefix" placeholder="Ex: Document" value="Document">
+                                    <div class="naming-preview">
+                                        <i class="fas fa-eye"></i>
+                                        <span id="namingPreview">Document_page_1.pdf</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Options par plage -->
+                        <div class="mode-options" id="rangeOptions" style="display: none;">
+                            <div class="option-group">
+                                <label><i class="fas fa-sliders-h"></i> Définir les plages</label>
+                                <div class="ranges-container">
+                                    <div class="ranges-list" id="rangesList">
+                                        <!-- Les plages seront ajoutées ici -->
+                                    </div>
+                                    <button class="btn secondary" id="addRange">
+                                        <i class="fas fa-plus"></i> Ajouter une plage
+                                    </button>
+                                </div>
+                                <div class="range-hint" id="rangeHint">
+                                    Ajoutez des plages de pages à extraire
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Options personnalisées -->
+                        <div class="mode-options" id="customOptions" style="display: none;">
+                            <div class="option-group">
+                                <label><i class="fas fa-mouse-pointer"></i> Sélection personnalisée</label>
+                                <div class="custom-selection">
+                                    <div class="selection-hint">
+                                        <i class="fas fa-info-circle"></i>
+                                        <span>Cliquez sur les miniatures pour sélectionner/désélectionner les pages</span>
+                                    </div>
+                                    <div class="selected-summary" id="selectedSummary">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Aucune page sélectionnée</span>
+                                    </div>
+                                    <div class="selection-actions">
+                                        <button class="btn secondary" id="selectAllPages">
+                                            <i class="fas fa-check-square"></i> Tout sélectionner
+                                        </button>
+                                        <button class="btn secondary" id="clearSelection">
+                                            <i class="fas fa-times"></i> Tout effacer
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Toutes les pages -->
+                        <div class="option-group all-pages">
+                            <label><i class="fas fa-list-ol"></i> Toutes les pages</label>
+                            <div class="pages-summary" id="pagesSummary">
+                                <div class="pages-list">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>Pages: <span id="totalPages">0</span></span>
+                                </div>
+                                <div class="selection-count" id="selectionCount">
+                                    Sélection: <span id="selectedCount">0</span>/<span id="totalCount">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bouton de fractionnement -->
+                    <div class="split-actions">
+                        <button class="btn primary" id="splitBtn" disabled>
+                            <i class="fas fa-cut"></i>
+                            <span>Fractionner le PDF</span>
+                            <div class="loading" style="display: none;">
+                                <div class="spinner"></div>
+                                <span>Fractionnement en cours...</span>
+                            </div>
+                        </button>
+                        <div class="action-info">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Les fichiers seront générés localement</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Résultats -->
+                    <div class="results-panel" id="resultsPanel" style="display: none;">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-check-circle"></i> Résultats</h3>
+                        </div>
+                        
+                        <div class="results-content">
+                            <div class="success-message">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="message-content">
+                                    <h4>Fractionnement réussi !</h4>
+                                    <p id="resultsMessage">0 fichiers générés</p>
+                                </div>
+                            </div>
+                            
+                            <div class="results-list" id="resultsList">
+                                <!-- La liste des fichiers générés sera ajoutée ici -->
+                            </div>
+                            
+                            <div class="download-actions">
+                                <button class="btn success" id="downloadAll">
+                                    <i class="fas fa-download"></i>
+                                    <span>Télécharger tous les fichiers (ZIP)</span>
+                                </button>
+                                <button class="btn secondary" id="downloadIndividual">
+                                    <i class="fas fa-file-download"></i>
+                                    Télécharger individuellement
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guide d'utilisation -->
+    <section class="guide-section">
+        <div class="container">
+            <h2><i class="fas fa-graduation-cap"></i> Comment fractionner vos PDF</h2>
+            
+            <div class="guide-steps">
+                <div class="guide-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Importez votre PDF</h4>
+                        <p>Chargez le document PDF que vous souhaitez diviser</p>
+                    </div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Sélectionnez le mode</h4>
+                        <p>Choisissez entre fractionner par page, par plage ou personnalisé</p>
+                    </div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Téléchargez les résultats</h4>
+                        <p>Récupérez vos fichiers PDF séparés individuellement ou en ZIP</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="use-cases">
+                <h3><i class="fas fa-lightbulb"></i> Cas d'utilisation</h3>
+                <div class="cases-grid">
+                    <div class="case-card">
+                        <i class="fas fa-receipt"></i>
+                        <h4>Factures</h4>
+                        <p>Séparez les factures mensuelles en documents individuels</p>
+                    </div>
+                    <div class="case-card">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h4>Présentations</h4>
+                        <p>Extrayez des diapositives spécifiques d'une présentation</p>
+                    </div>
+                    <div class="case-card">
+                        <i class="fas fa-book"></i>
+                        <h4>Manuels</h4>
+                        <p>Divisez les chapitres d'un manuel en fichiers séparés</p>
+                    </div>
+                    <div class="case-card">
+                        <i class="fas fa-images"></i>
+                        <h4>Portfolios</h4>
+                        <p>Créez des fichiers individuels pour chaque projet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <i class="fas fa-cube"></i>
+                    <span>Nexus<span class="logo-highlight">PDF</span></span>
+                </div>
+                <p class="footer-tagline">
+                    Votre confidentialité est notre priorité.
+                </p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h5>Outils PDF</h5>
+                    <a href="../pdf-sign/index.html">Signer PDF</a>
+                    <a href="../merge-pdf/index.html">Fusionner PDF</a>
+                    <a href="index.html">Séparer PDF</a>
+                    <a href="../compress-pdf/index.html">Compresser PDF</a>
+                    <a href="../pdf-to-image/index.html">PDF vers Images</a>
+                    <a href="../image-to-pdf/index.html">Images vers PDF</a>
+                </div>
+                <div class="footer-column">
+                    <h5>Ressources</h5>
+                    <a href="../../index.html#features">Fonctionnalités</a>
+                    <a href="../../index.html#how">Comment ça marche</a>
+                    <a href="#">Confidentialité</a>
+                </div>
+                <div class="footer-column">
+                    <h5>Légal</h5>
+                    <a href="#">Conditions</a>
+                    <a href="#">Vie privée</a>
+                    <a href="#">Licence</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>
+                © 2026 – <strong>NexusPDF</strong>  
+                • 100% client-side • Zero-knowledge • Open Source
+            </p>
+            <p class="footer-note">
+                Conçu avec <i class="fas fa-heart"></i> pour la confidentialité numérique.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Navigation mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const navToggle = document.querySelector('.nav-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Changer le thème
+            const theme = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-theme', theme);
+        });
+    </script>
+</body>
+</html>

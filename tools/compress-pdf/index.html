@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Compresser un PDF | NexusPDF</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compressez vos PDF pour réduire leur taille. Traitement 100% local et sécurisé.">
+    
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="light">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-cube"></i>
+                <span><a href="../../index.html" style="color: inherit; text-decoration: none;">Nexus<span class="logo-highlight">PDF</span></a></span>
+            </div>
+            <div class="nav-menu">
+                <a href="../../index.html#tools" class="nav-link">Outils</a>
+                <a href="../../index.html#features" class="nav-link">Fonctionnalités</a>
+                <a href="../../index.html#how" class="nav-link">Comment ça marche</a>
+                <a href="#compress" class="nav-btn">Compresser</a>
+            </div>
+            <div class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header de l'outil -->
+    <section class="tool-header">
+        <div class="container">
+            <div class="tool-header-content">
+                <h1 class="tool-title">
+                    <i class="fas fa-compress-alt"></i>
+                    Compresseur <span class="title-gradient">PDF</span>
+                </h1>
+                
+                <p class="tool-description">
+                    Réduisez la taille de vos fichiers PDF sans perte de qualité visible.
+                    <strong class="security-badge">
+                        <i class="fas fa-shield-alt"></i> Traitement 100% local
+                    </strong>
+                </p>
+                
+                <div class="compression-stats">
+                    <div class="stat">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="stat-text">Jusqu'à 90% de réduction</div>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-eye"></i>
+                        <div class="stat-text">Qualité préservée</div>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-infinity"></i>
+                        <div class="stat-text">Illimité</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zone principale -->
+    <main class="compressor-section" id="compress">
+        <div class="container">
+            <div class="compressor-grid">
+                <!-- Panneau gauche: Upload et options -->
+                <div class="upload-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-file-upload"></i> PDF à compresser</h3>
+                    </div>
+                    
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-content" id="uploadContent">
+                            <i class="fas fa-file-pdf"></i>
+                            <h4>Glissez-déposez votre PDF ici</h4>
+                            <p>Taille maximale: 50 Mo</p>
+                            
+                            <label for="pdfInput" class="btn primary">
+                                <i class="fas fa-folder-open"></i> Sélectionner un PDF
+                            </label>
+                            <input type="file" id="pdfInput" accept=".pdf" style="display: none;">
+                        </div>
+                        
+                        <div class="file-info" id="fileInfo" style="display: none;">
+                            <div class="file-header">
+                                <i class="fas fa-file-pdf"></i>
+                                <div class="file-details">
+                                    <h4 id="fileName"></h4>
+                                    <div class="file-size" id="fileSize"></div>
+                                </div>
+                                <button class="btn secondary small" id="changeFile">
+                                    <i class="fas fa-redo"></i> Changer
+                                </button>
+                            </div>
+                            
+                            <div class="file-preview">
+                                <div class="page-count" id="pageCount">
+                                    <i class="fas fa-copy"></i>
+                                    <span>Pages: <span id="pages">0</span></span>
+                                </div>
+                                <div class="quality-indicator" id="qualityIndicator">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span>Qualité: <span id="quality">Haute</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Options de compression -->
+                    <div class="options-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-sliders-h"></i> Options de compression</h3>
+                        </div>
+                        
+                        <div class="compression-options">
+                            <!-- Niveau de compression -->
+                            <div class="option-group">
+                                <label><i class="fas fa-tachometer-alt"></i> Niveau de compression</label>
+                                <div class="compression-levels">
+                                    <div class="level-option active" data-level="low">
+                                        <div class="level-name">Léger</div>
+                                        <div class="level-desc">Qualité maximale</div>
+                                        <div class="level-bar">
+                                            <div class="bar-fill" style="width: 33%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="level-option" data-level="medium">
+                                        <div class="level-name">Équilibré</div>
+                                        <div class="level-desc">Recommandé</div>
+                                        <div class="level-bar">
+                                            <div class="bar-fill" style="width: 66%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="level-option" data-level="high">
+                                        <div class="level-name">Maximum</div>
+                                        <div class="level-desc">Taille minimale</div>
+                                        <div class="level-bar">
+                                            <div class="bar-fill" style="width: 100%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Options avancées -->
+                            <div class="option-group">
+                                <label><i class="fas fa-cog"></i> Options avancées</label>
+                                <div class="advanced-options">
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="compressImages" checked>
+                                        <label for="compressImages">
+                                            <i class="fas fa-image"></i>
+                                            <span>Compresser les images</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="removeMetadata">
+                                        <label for="removeMetadata">
+                                            <i class="fas fa-tags"></i>
+                                            <span>Supprimer les métadonnées</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="downsampleImages" checked>
+                                        <label for="downsampleImages">
+                                            <i class="fas fa-compress-arrows-alt"></i>
+                                            <span>Réduire la résolution des images</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="optimizeFonts">
+                                        <label for="optimizeFonts">
+                                            <i class="fas fa-font"></i>
+                                            <span>Optimiser les polices</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Paramètres d'image -->
+                            <div class="option-group image-options">
+                                <label><i class="fas fa-images"></i> Compression d'images</label>
+                                <div class="image-controls">
+                                    <div class="control">
+                                        <label>Qualité JPEG</label>
+                                        <div class="slider-container">
+                                            <input type="range" id="imageQuality" min="10" max="100" value="85">
+                                            <div class="slider-value" id="imageQualityValue">85%</div>
+                                        </div>
+                                    </div>
+                                    <div class="control">
+                                        <label>Résolution max (DPI)</label>
+                                        <div class="slider-container">
+                                            <input type="range" id="imageDpi" min="72" max="300" value="150">
+                                            <div class="slider-value" id="imageDpiValue">150 DPI</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bouton de compression -->
+                        <div class="compress-actions">
+                            <button class="btn primary" id="compressBtn" disabled>
+                                <i class="fas fa-compress-alt"></i>
+                                <span>Compresser le PDF</span>
+                                <div class="loading" style="display: none;">
+                                    <div class="spinner"></div>
+                                    <span>Compression en cours...</span>
+                                </div>
+                            </button>
+                            <div class="action-info">
+                                <i class="fas fa-info-circle"></i>
+                                <span>Le PDF sera traité localement dans votre navigateur</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Panneau droit: Résultats -->
+                <div class="results-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-chart-bar"></i> Résultats</h3>
+                    </div>
+                    
+                    <div class="results-content" id="resultsContent">
+                        <div class="empty-results">
+                            <i class="fas fa-chart-pie"></i>
+                            <h4>Aucun résultat pour l'instant</h4>
+                            <p>Compressez un PDF pour voir les économies de taille</p>
+                        </div>
+                        
+                        <div class="compression-results" id="compressionResults" style="display: none;">
+                            <!-- Graphique de compression -->
+                            <div class="compression-chart">
+                                <div class="chart-container">
+                                    <div class="chart-bar original" id="originalBar">
+                                        <div class="bar-label">Original</div>
+                                        <div class="bar-size" id="originalSize"></div>
+                                    </div>
+                                    <div class="chart-bar compressed" id="compressedBar">
+                                        <div class="bar-label">Compressé</div>
+                                        <div class="bar-size" id="compressedSize"></div>
+                                    </div>
+                                </div>
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-color original"></div>
+                                        <span>Fichier original</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color compressed"></div>
+                                        <span>Fichier compressé</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Statistiques -->
+                            <div class="compression-stats">
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-weight-hanging"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <div class="stat-value" id="sizeReduction">0%</div>
+                                        <div class="stat-label">Réduction</div>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-file-export"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <div class="stat-value" id="savedSize">0 Ko</div>
+                                        <div class="stat-label">Économisé</div>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <div class="stat-value" id="compressionTime">0s</div>
+                                        <div class="stat-label">Temps</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Téléchargement -->
+                            <div class="download-section">
+                                <div class="download-info">
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>
+                                        <h4>Compression réussie !</h4>
+                                        <p>Votre PDF a été optimisé avec succès</p>
+                                    </div>
+                                </div>
+                                
+                                <button class="btn success" id="downloadBtn">
+                                    <i class="fas fa-download"></i>
+                                    <span>Télécharger le PDF compressé</span>
+                                </button>
+                                
+                                <div class="quality-warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>La qualité peut être légèrement réduite selon les options choisies</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Comparaison -->
+                            <div class="comparison-section">
+                                <h4><i class="fas fa-balance-scale"></i> Comparaison</h4>
+                                <div class="comparison-table">
+                                    <div class="comparison-row">
+                                        <div class="comparison-label">Taille du fichier</div>
+                                        <div class="comparison-original" id="comparisonOriginal"></div>
+                                        <div class="comparison-compressed" id="comparisonCompressed"></div>
+                                    </div>
+                                    <div class="comparison-row">
+                                        <div class="comparison-label">Taux de compression</div>
+                                        <div class="comparison-original">-</div>
+                                        <div class="comparison-compressed" id="compressionRatio"></div>
+                                    </div>
+                                    <div class="comparison-row">
+                                        <div class="comparison-label">Qualité estimée</div>
+                                        <div class="comparison-original">100%</div>
+                                        <div class="comparison-compressed" id="estimatedQuality"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Conseils -->
+                    <div class="tips-section">
+                        <h4><i class="fas fa-lightbulb"></i> Conseils pour une meilleure compression</h4>
+                        <ul class="tips-list">
+                            <li>Utilisez le niveau "Équilibré" pour un bon compromis qualité/taille</li>
+                            <li>Les PDF avec beaucoup d'images se compressent mieux</li>
+                            <li>La suppression des métadonnées réduit légèrement la taille</li>
+                            <li>150 DPI est suffisant pour la plupart des usages</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comment ça marche -->
+    <section class="explanation-section">
+        <div class="container">
+            <h2><i class="fas fa-cogs"></i> Comment fonctionne la compression PDF</h2>
+            
+            <div class="explanation-grid">
+                <div class="explanation-card">
+                    <div class="explanation-icon">
+                        <i class="fas fa-file-image"></i>
+                    </div>
+                    <h4>1. Compression d'images</h4>
+                    <p>Les images dans le PDF sont redimensionnées et recompressées avec un algorithme JPEG optimisé.</p>
+                </div>
+                
+                <div class="explanation-card">
+                    <div class="explanation-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h4>2. Nettoyage</h4>
+                    <p>Suppression des métadonnées inutiles, des polices non utilisées et des objets redondants.</p>
+                </div>
+                
+                <div class="explanation-card">
+                    <div class="explanation-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4>3. Optimisation structurelle</h4>
+                    <p>Réorganisation du contenu PDF pour une structure plus efficace et moins volumineuse.</p>
+                </div>
+                
+                <div class="explanation-card">
+                    <div class="explanation-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>4. Confidentialité</h4>
+                    <p>Tout est traité localement. Aucun fichier n'est envoyé à nos serveurs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <i class="fas fa-cube"></i>
+                    <span>Nexus<span class="logo-highlight">PDF</span></span>
+                </div>
+                <p class="footer-tagline">
+                    Votre confidentialité est notre priorité.
+                </p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h5>Outils PDF</h5>
+                    <a href="../pdf-sign/index.html">Signer PDF</a>
+                    <a href="../merge-pdf/index.html">Fusionner PDF</a>
+                    <a href="../split-pdf/index.html">Séparer PDF</a>
+                    <a href="index.html">Compresser PDF</a>
+                    <a href="../pdf-to-image/index.html">PDF vers Images</a>
+                    <a href="../image-to-pdf/index.html">Images vers PDF</a>
+                </div>
+                <div class="footer-column">
+                    <h5>Ressources</h5>
+                    <a href="../../index.html#features">Fonctionnalités</a>
+                    <a href="../../index.html#how">Comment ça marche</a>
+                    <a href="#">Confidentialité</a>
+                </div>
+                <div class="footer-column">
+                    <h5>Légal</h5>
+                    <a href="#">Conditions</a>
+                    <a href="#">Vie privée</a>
+                    <a href="#">Licence</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>
+                © 2026 – <strong>NexusPDF</strong>  
+                • 100% client-side • Zero-knowledge • Open Source
+            </p>
+            <p class="footer-note">
+                Conçu avec <i class="fas fa-heart"></i> pour la confidentialité numérique.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Navigation mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const navToggle = document.querySelector('.nav-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Changer le thème
+            const theme = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-theme', theme);
+        });
+    </script>
+</body>
+</html>
