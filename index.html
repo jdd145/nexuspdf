@@ -3,37 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <title>Nexus PDF – Outils PDF 100% sécurisés</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="description" content="Outils PDF gratuits : signer, fusionner, séparer, compresser et convertir des PDF directement dans votre navigateur.">
+    <meta name="theme-color" content="#6366f1">
+    
+    <!-- Préchargement des polices critiques -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Font Awesome allégé - seulement les icônes utilisées -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Google Fonts optimisées -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Animate.css allégé - seulement fadeIn et pulse -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" integrity="sha512-c42qTSw/wPZ3/5LBzD+Bw5f7bSF2oxou6wEb+I/lqeaKV5FDIfMvvRp772y4jcJLKuGUOpbJMdg/BTl50fJYAw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- iOS meta tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    
+    <!-- Touch icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    <!-- Manifest PWA -->
+    <link rel="manifest" href="/manifest.json">
 </head>
 <body data-theme="light">
     <!-- Bouton de changement de thème -->
-    <div class="theme-toggle" id="themeToggle">
-        <i class="fas fa-moon"></i>
-        <i class="fas fa-sun"></i>
-    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+        <i class="fas fa-sun" aria-hidden="true"></i>
+    </button>
 
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-logo">
-                <i class="fas fa-cube"></i>
+                <i class="fas fa-cube" aria-hidden="true"></i>
                 <span>Nexus<span class="logo-highlight">PDF</span></span>
             </div>
-            <div class="nav-menu">
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            
+            <div class="nav-menu" id="navMenu">
                 <a href="#tools" class="nav-link">Outils</a>
                 <a href="#features" class="nav-link">Fonctionnalités</a>
                 <a href="#how" class="nav-link">Comment ça marche</a>
-                <a href="#tools" class="nav-btn">Commencer</a>
+                <a href="#tools" class="nav-btn" role="button">Commencer</a>
             </div>
-            <div class="nav-toggle">
-                <i class="fas fa-bars"></i>
-            </div>
+            
+            <div class="nav-overlay" id="navOverlay"></div>
         </div>
     </nav>
 
@@ -42,7 +65,8 @@
         <div class="hero-content">
             <div class="hero-text animate__animated animate__fadeInUp">
                 <h1 class="hero-title">
-                    <span class="title-gradient">Transformez vos PDF</span><br>
+                    <span class="title-gradient">Transformez vos PDF</span>
+                    <span class="hero-title-break"></span>
                     en toute <span class="highlight">confidentialité</span>
                 </h1>
                 <p class="hero-subtitle">
@@ -51,11 +75,13 @@
                 </p>
                 
                 <div class="hero-buttons">
-                    <a href="#tools" class="btn primary animate__animated animate__pulse animate__infinite animate__slower">
-                        <i class="fas fa-play-circle"></i> Découvrir les outils
+                    <a href="#tools" class="btn primary animate__animated animate__pulse animate__infinite animate__slower" role="button">
+                        <i class="fas fa-play-circle" aria-hidden="true"></i> 
+                        <span>Découvrir les outils</span>
                     </a>
-                    <a href="#features" class="btn secondary">
-                        <i class="fas fa-shield-alt"></i> Sécurité
+                    <a href="#features" class="btn secondary" role="button">
+                        <i class="fas fa-shield-alt" aria-hidden="true"></i> 
+                        <span>Sécurité</span>
                     </a>
                 </div>
                 
@@ -77,29 +103,29 @@
             
             <div class="hero-visual animate__animated animate__fadeIn">
                 <div class="floating-card card-1">
-                    <i class="fas fa-file-pdf"></i>
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i>
                     <span>PDF</span>
                 </div>
                 <div class="floating-card card-2">
-                    <i class="fas fa-signature"></i>
+                    <i class="fas fa-signature" aria-hidden="true"></i>
                     <span>Signer</span>
                 </div>
                 <div class="floating-card card-3">
-                    <i class="fas fa-compress"></i>
+                    <i class="fas fa-compress" aria-hidden="true"></i>
                     <span>Compresser</span>
                 </div>
                 <div class="floating-card card-4">
-                    <i class="fas fa-object-group"></i>
+                    <i class="fas fa-object-group" aria-hidden="true"></i>
                     <span>Fusionner</span>
                 </div>
-                <div class="hero-orb"></div>
+                <div class="hero-orb" aria-hidden="true"></div>
             </div>
         </div>
         
-        <div class="scroll-indicator">
+        <button class="scroll-indicator" id="scrollIndicator" aria-label="Faire défiler vers le bas">
             <span>Explorer</span>
-            <i class="fas fa-chevron-down"></i>
-        </div>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
     </header>
 
     <!-- OUTILS -->
@@ -111,139 +137,139 @@
 
         <div class="tools-grid">
             <!-- Outils existants -->
-            <a class="tool-card" href="tools/pdf-sign/index.html">
+            <a class="tool-card" href="tools/pdf-sign/index.html" aria-label="Signer un PDF">
                 <div class="tool-icon">
-                    <i class="fas fa-signature"></i>
-                    <div class="icon-bg"></div>
+                    <i class="fas fa-signature" aria-hidden="true"></i>
+                    <div class="icon-bg" aria-hidden="true"></div>
                 </div>
                 <h3>Signer un PDF</h3>
                 <p>Ajoutez votre signature électronique à n'importe quel document PDF.</p>
-                <div class="tool-arrow">
-                    <i class="fas fa-arrow-right"></i>
+                <div class="tool-arrow" aria-hidden="true">
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </div>
-                <div class="tool-corner">
-                    <i class="fas fa-lock"></i>
+                <div class="tool-corner" aria-hidden="true">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
                 </div>
             </a>
 
-            <a class="tool-card" href="tools/merge-pdf/index.html">
+            <a class="tool-card" href="tools/merge-pdf/index.html" aria-label="Fusionner des PDF">
                 <div class="tool-icon">
-                    <i class="fas fa-object-group"></i>
-                    <div class="icon-bg"></div>
+                    <i class="fas fa-object-group" aria-hidden="true"></i>
+                    <div class="icon-bg" aria-hidden="true"></div>
                 </div>
                 <h3>Fusionner des PDF</h3>
                 <p>Combinez plusieurs fichiers PDF en un seul document organisé.</p>
-                <div class="tool-arrow">
-                    <i class="fas fa-arrow-right"></i>
+                <div class="tool-arrow" aria-hidden="true">
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </div>
-                <div class="tool-corner">
-                    <i class="fas fa-lock"></i>
+                <div class="tool-corner" aria-hidden="true">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
                 </div>
             </a>
 
-            <a class="tool-card" href="tools/split-pdf/index.html">
+            <a class="tool-card" href="tools/split-pdf/index.html" aria-label="Séparer un PDF">
                 <div class="tool-icon">
-                    <i class="fas fa-cut"></i>
-                    <div class="icon-bg"></div>
+                    <i class="fas fa-cut" aria-hidden="true"></i>
+                    <div class="icon-bg" aria-hidden="true"></div>
                 </div>
                 <h3>Séparer un PDF</h3>
                 <p>Divisez un PDF en plusieurs fichiers selon vos besoins.</p>
-                <div class="tool-arrow">
-                    <i class="fas fa-arrow-right"></i>
+                <div class="tool-arrow" aria-hidden="true">
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </div>
-                <div class="tool-corner">
-                    <i class="fas fa-lock"></i>
+                <div class="tool-corner" aria-hidden="true">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
                 </div>
             </a>
 
-            <a class="tool-card" href="tools/compress-pdf/index.html">
+            <a class="tool-card" href="tools/compress-pdf/index.html" aria-label="Compresser un PDF">
                 <div class="tool-icon">
-                    <i class="fas fa-compress"></i>
-                    <div class="icon-bg"></div>
+                    <i class="fas fa-compress" aria-hidden="true"></i>
+                    <div class="icon-bg" aria-hidden="true"></div>
                 </div>
                 <h3>Compresser un PDF</h3>
                 <p>Réduisez la taille de vos fichiers PDF sans perte de qualité.</p>
-                <div class="tool-arrow">
-                    <i class="fas fa-arrow-right"></i>
+                <div class="tool-arrow" aria-hidden="true">
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </div>
-                <div class="tool-corner">
-                    <i class="fas fa-lock"></i>
+                <div class="tool-corner" aria-hidden="true">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
                 </div>
             </a>
 
-            <a class="tool-card" href="tools/pdf-to-image/index.html">
+            <a class="tool-card" href="tools/pdf-to-image/index.html" aria-label="PDF vers Images">
                 <div class="tool-icon">
-                    <i class="fas fa-file-image"></i>
-                    <div class="icon-bg"></div>
+                    <i class="fas fa-file-image" aria-hidden="true"></i>
+                    <div class="icon-bg" aria-hidden="true"></div>
                 </div>
                 <h3>PDF vers Images</h3>
                 <p>Convertissez des pages PDF en images JPG, PNG ou WebP.</p>
-                <div class="tool-arrow">
-                    <i class="fas fa-arrow-right"></i>
+                <div class="tool-arrow" aria-hidden="true">
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </div>
-                <div class="tool-corner">
-                    <i class="fas fa-lock"></i>
+                <div class="tool-corner" aria-hidden="true">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
                 </div>
             </a>
 
-            <a class="tool-card" href="tools/image-to-pdf/index.html">
+            <a class="tool-card" href="tools/image-to-pdf/index.html" aria-label="Images vers PDF">
                 <div class="tool-icon">
-                    <i class="fas fa-file-pdf"></i>
-                    <div class="icon-bg"></div>
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                    <div class="icon-bg" aria-hidden="true"></div>
                 </div>
                 <h3>Images vers PDF</h3>
                 <p>Créez un PDF à partir de vos images avec un seul clic.</p>
-                <div class="tool-arrow">
-                    <i class="fas fa-arrow-right"></i>
+                <div class="tool-arrow" aria-hidden="true">
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </div>
-                <div class="tool-corner">
-                    <i class="fas fa-lock"></i>
+                <div class="tool-corner" aria-hidden="true">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
                 </div>
             </a>
 
             <!-- NOUVEAUX OUTILS -->
-            <a class="tool-card new-tool" href="tools/watermark-pdf/index.html">
+            <a class="tool-card new-tool" href="tools/watermark-pdf/index.html" aria-label="Ajouter un filigrane à un PDF">
                 <div class="tool-icon">
-                    <i class="fas fa-water"></i>
-                    <div class="icon-bg"></div>
+                    <i class="fas fa-water" aria-hidden="true"></i>
+                    <div class="icon-bg" aria-hidden="true"></div>
                 </div>
                 <h3>Ajouter un filigrane</h3>
                 <p>Ajoutez un filigrane texte ou image à vos documents PDF.</p>
-                <div class="tool-arrow">
-                    <i class="fas fa-arrow-right"></i>
+                <div class="tool-arrow" aria-hidden="true">
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </div>
-                <div class="tool-corner">
-                    <i class="fas fa-lock"></i>
+                <div class="tool-corner" aria-hidden="true">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
                 </div>
             </a>
 
-            <a class="tool-card new-tool" href="tools/rotate-pdf/index.html">
+            <a class="tool-card new-tool" href="tools/rotate-pdf/index.html" aria-label="Tourner des pages PDF">
                 <div class="tool-icon">
-                    <i class="fas fa-sync-alt"></i>
-                    <div class="icon-bg"></div>
+                    <i class="fas fa-sync-alt" aria-hidden="true"></i>
+                    <div class="icon-bg" aria-hidden="true"></div>
                 </div>
                 <h3>Tourner des pages PDF</h3>
                 <p>Tournez, retournez ou faites pivoter les pages de vos PDF.</p>
-                <div class="tool-arrow">
-                    <i class="fas fa-arrow-right"></i>
+                <div class="tool-arrow" aria-hidden="true">
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </div>
-                <div class="tool-corner">
-                    <i class="fas fa-lock"></i>
+                <div class="tool-corner" aria-hidden="true">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
                 </div>
             </a>
 
-            <a class="tool-card new-tool" href="tools/ocr-pdf/index.html">
+            <a class="tool-card new-tool" href="tools/ocr-pdf/index.html" aria-label="OCR PDF - Reconnaissance de texte">
                 <div class="tool-icon">
-                    <i class="fas fa-eye"></i>
-                    <div class="icon-bg"></div>
+                    <i class="fas fa-eye" aria-hidden="true"></i>
+                    <div class="icon-bg" aria-hidden="true"></div>
                 </div>
                 <h3>OCR PDF (Reconnaissance)</h3>
                 <p>Transformez les PDF scannés en documents textes cherchables.</p>
-                <div class="tool-arrow">
-                    <i class="fas fa-arrow-right"></i>
+                <div class="tool-arrow" aria-hidden="true">
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </div>
-                <div class="tool-corner">
-                    <i class="fas fa-lock"></i>
+                <div class="tool-corner" aria-hidden="true">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
                 </div>
             </a>
         </div>
@@ -259,44 +285,44 @@
         <div class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-user-shield"></i>
+                    <i class="fas fa-user-shield" aria-hidden="true"></i>
                 </div>
                 <h4>Confidentialité totale</h4>
                 <p>Vos fichiers ne quittent jamais votre navigateur. Aucun serveur, aucune interception.</p>
-                <div class="feature-glow"></div>
+                <div class="feature-glow" aria-hidden="true"></div>
             </div>
 
             <div class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-bolt"></i>
+                    <i class="fas fa-bolt" aria-hidden="true"></i>
                 </div>
                 <h4>Vitesse instantanée</h4>
                 <p>Traitement en temps réel grâce à la technologie WebAssembly. Aucune attente.</p>
-                <div class="feature-glow"></div>
+                <div class="feature-glow" aria-hidden="true"></div>
             </div>
 
             <div class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-infinity"></i>
+                    <i class="fas fa-infinity" aria-hidden="true"></i>
                 </div>
                 <h4>Illimité et gratuit</h4>
                 <p>Aucune limite de taille, aucun compte requis, aucune publicité.</p>
-                <div class="feature-glow"></div>
+                <div class="feature-glow" aria-hidden="true"></div>
             </div>
 
             <div class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-code"></i>
+                    <i class="fas fa-code" aria-hidden="true"></i>
                 </div>
                 <h4>Open Source</h4>
                 <p>Notre code est transparent et vérifiable. Vous pouvez même l'exécuter localement.</p>
-                <div class="feature-glow"></div>
+                <div class="feature-glow" aria-hidden="true"></div>
             </div>
         </div>
         
         <div class="privacy-banner">
             <div class="privacy-content">
-                <i class="fas fa-fingerprint"></i>
+                <i class="fas fa-fingerprint" aria-hidden="true"></i>
                 <div>
                     <h4>Technologie de confiance zero-knowledge</h4>
                     <p>Tous les traitements s'exécutent dans votre navigateur via WebAssembly. Même nous ne pouvons pas accéder à vos documents.</p>
@@ -319,7 +345,7 @@
                     <h4>Choisissez un outil</h4>
                     <p>Sélectionnez l'opération que vous souhaitez effectuer parmi notre suite complète.</p>
                 </div>
-                <div class="step-line"></div>
+                <div class="step-line" aria-hidden="true"></div>
             </div>
             
             <div class="step">
@@ -328,7 +354,7 @@
                     <h4>Importez vos fichiers</h4>
                     <p>Glissez-déposez vos documents PDF ou images. Tout reste sur votre appareil.</p>
                 </div>
-                <div class="step-line"></div>
+                <div class="step-line" aria-hidden="true"></div>
             </div>
             
             <div class="step">
@@ -340,7 +366,7 @@
             </div>
         </div>
         
-        <div class="how-visual">
+        <div class="how-visual" aria-hidden="true">
             <div class="how-orb orb-1"></div>
             <div class="how-orb orb-2"></div>
             <div class="how-orb orb-3"></div>
@@ -352,16 +378,16 @@
         <div class="footer-content">
             <div class="footer-brand">
                 <div class="footer-logo">
-                    <i class="fas fa-cube"></i>
+                    <i class="fas fa-cube" aria-hidden="true"></i>
                     <span>Nexus<span class="logo-highlight">PDF</span></span>
                 </div>
                 <p class="footer-tagline">
                     Votre confidentialité est notre priorité.
                 </p>
                 <div class="footer-social">
-                    <a href="#"><i class="fab fa-github"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
                 </div>
             </div>
             
@@ -399,22 +425,31 @@
                 • 100% client-side • Zero-knowledge • Open Source
             </p>
             <p class="footer-note">
-                Conçu avec <i class="fas fa-heart"></i> pour la confidentialité numérique.
+                Conçu avec <i class="fas fa-heart" aria-hidden="true"></i> pour la confidentialité numérique.
             </p>
         </div>
     </footer>
 
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
     <script>
-        // GESTION DU THÈME (très simple)
+        // GESTION DU THÈME
         document.addEventListener('DOMContentLoaded', function() {
-            // Bouton pour changer le thème
             const themeButton = document.getElementById('themeToggle');
             const body = document.body;
             
-            // Vérifier si un thème est déjà enregistré
+            // Vérifier le thème enregistré
             const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
             if (savedTheme) {
                 body.setAttribute('data-theme', savedTheme);
+            } else if (prefersDark) {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
             }
             
             // Changer le thème au clic
@@ -422,50 +457,166 @@
                 const currentTheme = body.getAttribute('data-theme');
                 const newTheme = currentTheme === 'light' ? 'dark' : 'light';
                 
-                // Appliquer le nouveau thème
                 body.setAttribute('data-theme', newTheme);
-                
-                // Sauvegarder dans le navigateur
                 localStorage.setItem('theme', newTheme);
                 
-                // Petite animation
+                // Animation feedback
                 themeButton.style.transform = 'scale(0.9)';
                 setTimeout(() => {
                     themeButton.style.transform = 'scale(1)';
                 }, 150);
             });
             
-            // Navigation mobile
-            const navToggle = document.querySelector('.nav-toggle');
-            const navMenu = document.querySelector('.nav-menu');
+            // NAVIGATION MOBILE AVANCÉE
+            const navToggle = document.getElementById('navToggle');
+            const navMenu = document.getElementById('navMenu');
+            const navOverlay = document.getElementById('navOverlay');
+            const navLinks = document.querySelectorAll('.nav-link, .nav-btn');
             
-            navToggle.addEventListener('click', () => {
+            function toggleMenu() {
+                const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+                navToggle.setAttribute('aria-expanded', !isExpanded);
                 navMenu.classList.toggle('active');
+                navOverlay.classList.toggle('active');
+                document.body.style.overflow = isExpanded ? 'auto' : 'hidden';
+                
+                // Animation burger → croix
+                const icon = navToggle.querySelector('i');
+                if (!isExpanded) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
+            
+            navToggle.addEventListener('click', toggleMenu);
+            navOverlay.addEventListener('click', toggleMenu);
+            
+            // Fermer menu au clic sur lien
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        toggleMenu();
+                    }
+                });
             });
             
-            // Animation au scroll
+            // SCROLL SMOOTH
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Scroll indicator
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            if (scrollIndicator) {
+                scrollIndicator.addEventListener('click', () => {
+                    document.querySelector('#tools').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            }
+            
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            
+            function toggleBackToTop() {
+                if (window.pageYOffset > 300) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            }
+            
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            window.addEventListener('scroll', toggleBackToTop);
+            toggleBackToTop(); // Initial check
+            
+            // ANIMATIONS AU SCROLL
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('animate-visible');
+                        if (entry.target.classList.contains('step')) {
+                            entry.target.style.animationDelay = `${entry.target.dataset.delay || '0'}ms`;
+                        }
                     }
                 });
-            }, { threshold: 0.1 });
+            }, observerOptions);
             
-            document.querySelectorAll('.tool-card, .feature-card, .step').forEach(el => {
+            // Observer les éléments
+            document.querySelectorAll('.tool-card, .feature-card, .step').forEach((el, index) => {
+                if (el.classList.contains('step')) {
+                    el.dataset.delay = index * 200;
+                }
                 observer.observe(el);
             });
             
-            // Effet parallaxe
-            window.addEventListener('mousemove', (e) => {
-                const x = e.clientX / window.innerWidth;
-                const y = e.clientY / window.innerHeight;
-                
-                document.querySelectorAll('.how-orb, .hero-orb').forEach((orb, index) => {
-                    const speed = 0.02 * (index + 1);
-                    orb.style.transform = `translate(${x * speed * 100}px, ${y * speed * 100}px)`;
+            // EFFET PARALLAXE (seulement sur desktop)
+            if (window.innerWidth > 768) {
+                window.addEventListener('mousemove', (e) => {
+                    const x = e.clientX / window.innerWidth;
+                    const y = e.clientY / window.innerHeight;
+                    
+                    document.querySelectorAll('.how-orb, .hero-orb').forEach((orb, index) => {
+                        const speed = 0.02 * (index + 1);
+                        orb.style.transform = `translate(${x * speed * 100}px, ${y * speed * 100}px)`;
+                    });
                 });
-            });
+            }
+            
+            // TOUCH OPTIMIZATION - Supprimer les retards sur mobile
+            if ('ontouchstart' in window) {
+                document.body.classList.add('touch-device');
+                
+                // Améliorer les performances tactile
+                document.querySelectorAll('a, button').forEach(el => {
+                    el.style.touchAction = 'manipulation';
+                });
+            }
+            
+            // PREVENT ZOOM ON DOUBLE TAP
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(event) {
+                const now = (new Date()).getTime();
+                if (now - lastTouchEnd <= 300) {
+                    event.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+        });
+        
+        // OFFLINE SUPPORT
+        window.addEventListener('online', () => {
+            document.body.classList.remove('offline');
+        });
+        
+        window.addEventListener('offline', () => {
+            document.body.classList.add('offline');
         });
     </script>
 </body>

@@ -1,221 +1,397 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Signer un PDF - NexusPDF</title>
-<meta name="description" content="Signez vos documents PDF en toute sécurité, directement dans votre navigateur. 100% client-side, aucune donnée ne quitte votre appareil.">
-
-<!-- Styles -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Brush+Script+MT&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-
-<!-- Libraries -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
-<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
-
+    <meta charset="UTF-8">
+    <title>Signer PDF - Nexus PDF</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Signez vos documents PDF en toute confidentialité. 100% client-side, aucune donnée ne quitte votre appareil.">
+    <meta name="theme-color" content="#6366f1">
+    
+    <!-- Styles Nexus PDF -->
+    <link rel="stylesheet" href="../../style.css">
+    <!-- Style spécifique à l'outil signature -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts + Police de signature -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <!-- pdf-lib -->
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 </head>
 <body data-theme="light">
-
-<header class="topbar">
-  <div class="brand">
-    <i class="fas fa-cube"></i>
-    Nexus<span class="logo-highlight">PDF</span>
-  </div>
-
-  <div class="top-actions">
-    <button id="saveProject" class="btn-secondary" title="Sauvegarder le projet">
-      <i class="fas fa-save"></i> Sauvegarder
+    <!-- Bouton de changement de thème -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+        <i class="fas fa-sun" aria-hidden="true"></i>
     </button>
-    <button id="loadProject" class="btn-secondary" title="Charger un projet">
-      <i class="fas fa-folder-open"></i> Charger
-    </button>
-    <button id="themeToggle" class="icon-btn" title="Mode clair/sombre">
-      <i class="fas fa-moon"></i>
-    </button>
-  </div>
-</header>
 
-<div class="layout">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-cube" aria-hidden="true"></i>
+                <span>Nexus<span class="logo-highlight">PDF</span></span>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="../../index.html" class="nav-link">Accueil</a>
+                <a href="../../index.html#tools" class="nav-link">Outils</a>
+                <a href="#upload" class="nav-btn" role="button">Commencer</a>
+            </div>
+            
+            <div class="nav-overlay" id="navOverlay"></div>
+        </div>
+    </nav>
 
-  <!-- Left: PDF viewer -->
-  <section class="panel pdf-panel">
-    <div class="controls-row">
-      <div class="file-upload">
-        <label class="upload-btn">
-          <i class="fas fa-folder-open"></i>
-          <input id="pdfInput" type="file" accept="application/pdf" hidden />
-          <span>Sélectionner PDF</span>
-        </label>
-        <div class="file-info" id="fileInfo">Aucun fichier sélectionné</div>
-      </div>
-
-      <div class="viewer-controls">
-        <div class="control-group">
-          <button id="prevPage" class="icon-btn" title="Page précédente">
-            <i class="fas fa-chevron-left"></i>
-          </button>
-          <span id="pageInfo" class="page-info">0 / 0</span>
-          <button id="nextPage" class="icon-btn" title="Page suivante">
-            <i class="fas fa-chevron-right"></i>
-          </button>
+    <!-- Outil de signature -->
+    <div class="tool-container">
+        <div class="tool-header">
+            <h1 class="tool-title">Signer un PDF</h1>
+            <p class="tool-subtitle">
+                Ajoutez votre signature électronique à n'importe quel document PDF.
+                <strong>Traitement 100% client-side, vos fichiers ne quittent jamais votre appareil.</strong>
+            </p>
         </div>
 
-        <div class="control-group">
-          <button id="zoomOut" class="icon-btn" title="Zoom arrière">
-            <i class="fas fa-search-minus"></i>
-          </button>
-          <span id="zoomLevel" class="zoom-info">100%</span>
-          <button id="zoomIn" class="icon-btn" title="Zoom avant">
-            <i class="fas fa-search-plus"></i>
-          </button>
+        <div class="tool-content">
+            <!-- Sidebar avec contrôles -->
+            <div class="tool-sidebar">
+                <!-- Upload -->
+                <div class="tool-upload-area">
+                    <input type="file" id="pdfUpload" accept="application/pdf" style="display: none;">
+                    <label for="pdfUpload" class="upload-label" id="uploadLabel">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <div class="upload-text">Choisir un PDF</div>
+                        <div class="upload-hint">Glissez-déposez ou cliquez pour sélectionner</div>
+                    </label>
+                    
+                    <div class="file-info" id="fileInfo">
+                        <div class="file-name" id="fileName"></div>
+                        <div class="file-size" id="fileSize"></div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="tool-actions">
+                    <div class="action-group">
+                        <div class="action-title">
+                            <i class="fas fa-signature"></i>
+                            <span>Types de signature</span>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn" id="drawBtn">
+                                <i class="fas fa-pen"></i>
+                                <div class="btn-text">
+                                    <div>Signature dessinée</div>
+                                    <div class="upload-hint">Dessinez avec la souris ou le doigt</div>
+                                </div>
+                                <i class="fas fa-chevron-right btn-arrow"></i>
+                            </button>
+                            
+                            <button class="action-btn" id="textBtn">
+                                <i class="fas fa-font"></i>
+                                <div class="btn-text">
+                                    <div>Signature texte</div>
+                                    <div class="upload-hint">Saisissez votre nom ou signature</div>
+                                </div>
+                                <i class="fas fa-chevron-right btn-arrow"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="action-group">
+                        <div class="action-title">
+                            <i class="fas fa-download"></i>
+                            <span>Téléchargement</span>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn" id="downloadBtn">
+                                <i class="fas fa-file-pdf"></i>
+                                <div class="btn-text">
+                                    <div>Télécharger le PDF signé</div>
+                                    <div class="upload-hint">Format PDF conservé</div>
+                                </div>
+                                <i class="fas fa-chevron-right btn-arrow"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zone de visualisation -->
+            <div class="tool-main">
+                <div class="viewer-header">
+                    <div class="viewer-title" id="viewerTitle">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Aucun PDF sélectionné</span>
+                    </div>
+                    
+                    <div class="pagination">
+                        <button class="pagination-btn" id="prevPage" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="page-info" id="pageInfo">- / -</div>
+                        <button class="pagination-btn" id="nextPage" disabled>
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="viewer-content">
+                    <div class="pdf-wrapper">
+                        <canvas id="pdfCanvas"></canvas>
+                        <div id="signatureLayer"></div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
     </div>
 
-    <div class="viewer">
-      <div class="canvas-wrap" id="canvasWrap">
-        <canvas id="pdfCanvas" tabindex="0"></canvas>
-        <div id="signatureLayer" class="signature-layer"></div>
-      </div>
-      <div class="drop-overlay" id="dropZone">
-        <i class="fas fa-cloud-upload-alt"></i>
-        <p>Glissez-déposez votre PDF ici</p>
-      </div>
+    <!-- Badge de sécurité -->
+    <div class="security-badge">
+        <i class="fas fa-lock"></i>
+        <span>Traitement 100% client-side</span>
     </div>
 
-    <div class="footer-hint">
-      <i class="fas fa-mouse-pointer"></i> Cliquez sur le PDF pour placer la signature
-      <br>
-      <i class="fas fa-arrows-alt"></i> Déplacez avec la souris • <i class="fas fa-expand-alt"></i> Redimensionnez avec les poignées
-    </div>
-  </section>
-
-  <!-- Right: Tools -->
-  <aside class="panel tools-panel">
-    <h2><i class="fas fa-pen-nib"></i> Créer une signature</h2>
-
-    <div class="tabs">
-      <button class="tab active" data-tab="draw" id="tabDraw">
-        <i class="fas fa-paint-brush"></i> Dessin
-      </button>
-      <button class="tab" data-tab="text" id="tabText">
-        <i class="fas fa-font"></i> Texte
-      </button>
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
     </div>
 
-    <div id="tab-draw" class="tab-panel active">
-      <div class="drawing-area">
-        <canvas id="drawCanvas" class="draw-canvas"></canvas>
-      </div>
+    <!-- MODAL: Signature dessinée -->
+    <div class="modal" id="drawModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-pen"></i>
+                    <span>Dessiner votre signature</span>
+                </h3>
+            </div>
+            
+            <div class="draw-canvas-container">
+                <canvas id="drawCanvas"></canvas>
+                <div class="canvas-controls">
+                    <button id="clearDraw" title="Effacer">
+                        <i class="fas fa-eraser"></i>
+                    </button>
+                    <button id="undoDraw" title="Annuler">
+                        <i class="fas fa-undo"></i>
+                    </button>
+                    <button id="redoDraw" title="Rétablir">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="btn secondary close">
+                    <i class="fas fa-times"></i>
+                    <span>Annuler</span>
+                </button>
+                <button class="btn primary" id="saveDraw">
+                    <i class="fas fa-check"></i>
+                    <span>Appliquer la signature</span>
+                </button>
+            </div>
+        </div>
+    </div>
 
-      <div class="tool-controls">
-        <div class="control-row">
-          <label>Couleur</label>
-          <input id="drawColor" type="color" value="#000000">
+    <!-- MODAL: Signature texte -->
+    <div class="modal" id="textModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-font"></i>
+                    <span>Signature texte</span>
+                </h3>
+            </div>
+            
+            <div class="text-input-group">
+                <label for="signatureText">Votre nom ou signature :</label>
+                <input type="text" id="signatureText" placeholder="Ex: Jean Dupont" maxlength="50">
+            </div>
+            
+            <div class="modal-actions">
+                <button class="btn secondary close">
+                    <i class="fas fa-times"></i>
+                    <span>Annuler</span>
+                </button>
+                <button class="btn primary" id="saveText">
+                    <i class="fas fa-check"></i>
+                    <span>Appliquer la signature</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <i class="fas fa-cube" aria-hidden="true"></i>
+                    <span>Nexus<span class="logo-highlight">PDF</span></span>
+                </div>
+                <p class="footer-tagline">
+                    Votre confidentialité est notre priorité.
+                </p>
+                <div class="footer-social">
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h5>Outils</h5>
+                    <a href="../merge-pdf/index.html">Fusionner PDF</a>
+                    <a href="../split-pdf/index.html">Séparer PDF</a>
+                    <a href="../compress-pdf/index.html">Compresser PDF</a>
+                    <a href="../pdf-to-image/index.html">PDF vers Images</a>
+                </div>
+                <div class="footer-column">
+                    <h5>Ressources</h5>
+                    <a href="#">Documentation</a>
+                    <a href="#">Confidentialité</a>
+                </div>
+                <div class="footer-column">
+                    <h5>Légal</h5>
+                    <a href="#">Conditions</a>
+                    <a href="#">Vie privée</a>
+                </div>
+            </div>
         </div>
         
-        <div class="control-row">
-          <label>Épaisseur: <span id="drawSizeValue">2px</span></label>
-          <input id="drawSize" type="range" min="1" max="20" value="2" class="slider">
+        <div class="footer-bottom">
+            <p>
+                © 2026 – <strong>NexusPDF</strong>  
+                • 100% client-side • Zero-knowledge • Open Source
+            </p>
+            <p class="footer-note">
+                Conçu avec <i class="fas fa-heart" aria-hidden="true"></i> pour la confidentialité numérique.
+            </p>
         </div>
+    </footer>
 
-        <div class="button-group">
-          <button id="undoDraw" class="btn-secondary">
-            <i class="fas fa-undo"></i> Annuler
-          </button>
-          <button id="redoDraw" class="btn-secondary">
-            <i class="fas fa-redo"></i> Rétablir
-          </button>
-          <button id="clearDraw" class="btn-secondary">
-            <i class="fas fa-trash"></i> Effacer
-          </button>
-        </div>
-      </div>
-    </div>
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
-    <div id="tab-text" class="tab-panel">
-      <div class="control-row">
-        <label>Texte de signature</label>
-        <input id="textInput" type="text" value="John Doe" class="text-input" placeholder="Votre signature">
-      </div>
-      
-      <div class="control-row">
-        <label>Police</label>
-        <select id="textFont" class="select-input">
-          <option value="Dancing Script, cursive">Dancing Script</option>
-          <option value="Brush Script MT, cursive">Brush Script</option>
-          <option value="cursive">Cursive Générique</option>
-          <option value="'Courier New', monospace">Courier New</option>
-          <option value="Arial, sans-serif">Arial</option>
-        </select>
-      </div>
-      
-      <div class="control-row">
-        <label>Taille: <span id="textSizeValue">36px</span></label>
-        <input id="textSize" type="range" min="18" max="72" value="36" class="slider">
-      </div>
-      
-      <div class="control-row">
-        <label>Couleur</label>
-        <input id="textColor" type="color" value="#000000">
-      </div>
-      
-      <div class="preview-container">
-        <label>Aperçu</label>
-        <div id="textPreview" class="text-preview">John Doe</div>
-      </div>
-    </div>
+    <!-- Script principal (thème, navigation) -->
+    <script>
+        // GESTION DU THÈME
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeButton = document.getElementById('themeToggle');
+            const body = document.body;
+            
+            // Vérifier le thème enregistré
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme) {
+                body.setAttribute('data-theme', savedTheme);
+            } else if (prefersDark) {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+            
+            // Changer le thème au clic
+            themeButton.addEventListener('click', function() {
+                const currentTheme = body.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                
+                body.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                // Animation feedback
+                themeButton.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    themeButton.style.transform = 'scale(1)';
+                }, 150);
+            });
+            
+            // NAVIGATION MOBILE AVANCÉE
+            const navToggle = document.getElementById('navToggle');
+            const navMenu = document.getElementById('navMenu');
+            const navOverlay = document.getElementById('navOverlay');
+            const navLinks = document.querySelectorAll('.nav-link, .nav-btn');
+            
+            function toggleMenu() {
+                const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+                navToggle.setAttribute('aria-expanded', !isExpanded);
+                navMenu.classList.toggle('active');
+                navOverlay.classList.toggle('active');
+                document.body.style.overflow = isExpanded ? 'auto' : 'hidden';
+                
+                // Animation burger → croix
+                const icon = navToggle.querySelector('i');
+                if (!isExpanded) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
+            
+            if (navToggle) {
+                navToggle.addEventListener('click', toggleMenu);
+                navOverlay.addEventListener('click', toggleMenu);
+                
+                // Fermer menu au clic sur lien
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (window.innerWidth <= 768) {
+                            toggleMenu();
+                        }
+                    });
+                });
+            }
+            
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            
+            function toggleBackToTop() {
+                if (window.pageYOffset > 300) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            }
+            
+            if (backToTop) {
+                backToTop.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+                
+                window.addEventListener('scroll', toggleBackToTop);
+                toggleBackToTop(); // Initial check
+            }
+        });
 
-    <hr>
-
-    <div class="signature-controls">
-      <div class="control-row">
-        <label>Taille: <span id="scaleValue">100%</span></label>
-        <input id="sigScale" type="range" min="30" max="300" value="100" class="slider">
-      </div>
-      
-      <div class="control-row">
-        <label>Rotation: <span id="rotateValue">0°</span></label>
-        <input id="sigRotate" type="range" min="0" max="360" value="0" class="slider">
-      </div>
-    </div>
-
-    <div class="action-buttons">
-      <button id="createSignature" class="btn-primary">
-        <i class="fas fa-plus-circle"></i> Créer la signature
-      </button>
-      <button id="downloadPdf" class="btn-success" disabled>
-        <i class="fas fa-file-export"></i> Exporter PDF
-      </button>
-    </div>
-
-    <div class="tools-note">
-      <h4><i class="fas fa-keyboard"></i> Raccourcis clavier</h4>
-      <ul>
-        <li><kbd>Suppr</kbd> = supprimer la signature sélectionnée</li>
-        <li><kbd>Ctrl+D</kbd> = dupliquer la signature</li>
-        <li><kbd>Ctrl+Z</kbd> = annuler le placement</li>
-        <li><kbd>Ctrl+Y</kbd> = rétablir le placement</li>
-      </ul>
-    </div>
-  </aside>
-</div>
-
-<footer class="footer">
-  <div class="footer-content">
-    <div class="footer-logo">
-      <i class="fas fa-cube"></i>
-      <span>Nexus<span class="logo-highlight">PDF</span></span>
-    </div>
-    <div class="footer-info">
-      100% local • Export vectoriel • Aucune donnée envoyée
-    </div>
-  </div>
-</footer>
-
-<!-- Main script -->
-<script src="script.js"></script>
+        // OFFLINE SUPPORT
+        window.addEventListener('online', () => {
+            document.body.classList.remove('offline');
+        });
+        
+        window.addEventListener('offline', () => {
+            document.body.classList.add('offline');
+        });
+    </script>
+    
+    <!-- Script spécifique à l'outil signature -->
+    <script src="script.js"></script>
 </body>
 </html>
