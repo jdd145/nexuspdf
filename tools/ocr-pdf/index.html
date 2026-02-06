@@ -1,0 +1,418 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>OCR PDF - NexusPDF</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reconnaissance de texte PDF - Bientôt disponible">
+    <meta name="theme-color" content="#6366f1">
+    
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .coming-soon-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-3xl) var(--space-md);
+            text-align: center;
+            background: var(--background);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .coming-soon-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 40% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 60% 20%, rgba(236, 72, 153, 0.04) 0%, transparent 50%);
+            z-index: 0;
+        }
+        
+        .coming-soon-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            width: 100%;
+        }
+        
+        .feature-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto var(--space-2xl);
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: #8b5cf6;
+            border: 2px solid var(--border);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+            to { box-shadow: 0 0 30px rgba(139, 92, 246, 0.5); }
+        }
+        
+        .coming-soon-title {
+            font-size: var(--text-4xl);
+            margin-bottom: var(--space-md);
+            color: var(--text);
+        }
+        
+        .coming-soon-subtitle {
+            font-size: var(--text-lg);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-xl);
+            line-height: 1.6;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: white;
+            padding: var(--space-sm) var(--space-xl);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            margin-bottom: var(--space-2xl);
+            box-shadow: var(--shadow);
+            font-size: var(--text-lg);
+        }
+        
+        .message-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+            box-shadow: var(--shadow);
+        }
+        
+        .message-box h3 {
+            color: #8b5cf6;
+            margin-bottom: var(--space-md);
+            font-size: var(--text-xl);
+        }
+        
+        .message-box p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: var(--space-md);
+        }
+        
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin: var(--space-2xl) 0;
+            text-align: left;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--surface-secondary);
+            border-radius: var(--radius-lg);
+            border-left: 4px solid #8b5cf6;
+        }
+        
+        .feature-item i {
+            color: #ec4899;
+            font-size: 1.5rem;
+            margin-top: 2px;
+        }
+        
+        .feature-item h4 {
+            color: var(--text);
+            margin-bottom: var(--space-xs);
+        }
+        
+        .feature-item p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin-top: var(--space-2xl);
+        }
+        
+        .ocr-process {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xl);
+            margin: var(--space-2xl) 0;
+            flex-wrap: wrap;
+        }
+        
+        .ocr-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .ocr-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .ocr-arrow {
+            color: var(--text-tertiary);
+            font-size: 1.5rem;
+        }
+        
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-lg);
+            margin: var(--space-xl) 0;
+            flex-wrap: wrap;
+        }
+        
+        .tech-item {
+            padding: var(--space-sm) var(--space-lg);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            font-size: var(--text-sm);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        @media (min-width: 768px) {
+            .cta-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+            
+            .coming-soon-title {
+                font-size: var(--text-5xl);
+            }
+            
+            .feature-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .feature-item {
+                flex: 1;
+                min-width: 250px;
+            }
+            
+            .ocr-arrow {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .ocr-arrow {
+                display: none;
+            }
+            
+            .ocr-step {
+                margin-bottom: var(--space-md);
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../../index.html" class="nav-logo">
+                <i class="fas fa-cube" aria-hidden="true"></i>
+                <span>Nexus<span class="logo-highlight">PDF</span></span>
+            </a>
+            
+            <a href="../../index.html#tools" class="nav-btn" role="button">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                <span>Retour aux outils</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="coming-soon-container">
+        <div class="coming-soon-content">
+            <div class="feature-icon">
+                <i class="fas fa-eye"></i>
+            </div>
+            
+            <div class="status-badge">Technologie avancée</div>
+            
+            <h1 class="coming-soon-title">OCR PDF</h1>
+            <p class="coming-soon-subtitle">
+                Transformez vos PDF scannés en documents textes modifiables et cherchables grâce à la reconnaissance optique de caractères.
+            </p>
+            
+            <!-- Démo du processus OCR -->
+            <div class="ocr-process">
+                <div class="ocr-step">
+                    <div class="ocr-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <span>PDF scanné</span>
+                </div>
+                
+                <div class="ocr-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                
+                <div class="ocr-step">
+                    <div class="ocr-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <span>Traitement OCR</span>
+                </div>
+                
+                <div class="ocr-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                
+                <div class="ocr-step">
+                    <div class="ocr-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <span>Texte éditable</span>
+                </div>
+            </div>
+            
+            <div class="message-box">
+                <h3><i class="fas fa-flask" style="margin-right: 10px;"></i>Développement en cours</h3>
+                <p>
+                    Nous travaillons sur l'intégration d'une technologie OCR avancée directement dans votre navigateur.
+                    Cette fonctionnalité nécessite un développement complexe pour garantir précision et performance.
+                </p>
+                <p>
+                    <strong>Complexité :</strong> Élevée • <strong>Précision cible :</strong> 98%+
+                </p>
+            </div>
+            
+            <!-- Technologies utilisées -->
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <i class="fas fa-brain"></i>
+                    IA & Machine Learning
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-language"></i>
+                    Multi-langues
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-bolt"></i>
+                    WebAssembly
+                </div>
+            </div>
+            
+            <h3 style="text-align: center; margin-bottom: var(--space-lg); color: var(--text);">
+                Fonctionnalités prévues
+            </h3>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <i class="fas fa-search"></i>
+                    <div>
+                        <h4>Texte cherchable</h4>
+                        <p>Recherchez et copiez du texte dans vos PDF scannés</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <i class="fas fa-globe"></i>
+                    <div>
+                        <h4>Support multi-langues</h4>
+                        <p>Reconnaissance de texte en français, anglais, espagnol, etc.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <i class="fas fa-edit"></i>
+                    <div>
+                        <h4>Export modifiable</h4>
+                        <p>Exportez le texte reconnu en formats DOCX, TXT ou PDF éditable</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <i class="fas fa-user-shield"></i>
+                    <div>
+                        <h4>Confidentialité totale</h4>
+                        <p>Traitement 100% local, aucun envoi de données</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="message-box" style="background: rgba(139, 92, 246, 0.05); border-color: rgba(139, 92, 246, 0.2);">
+                <h3 style="color: #8b5cf6;">
+                    <i class="fas fa-comment-dots" style="margin-right: 10px;"></i>Merci de votre patience
+                </h3>
+                <p>
+                    Nous nous excusons pour le temps de développement supplémentaire. La technologie OCR nécessite
+                    une grande précision et des tests approfondis pour garantir des résultats optimaux.
+                </p>
+                <p>
+                    En attendant, explorez nos outils PDF déjà disponibles et entièrement fonctionnels.
+                </p>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="../../index.html#tools" class="btn primary">
+                    <i class="fas fa-rocket" aria-hidden="true"></i>
+                    <span>Découvrir les outils disponibles</span>
+                </a>
+                <a href="../../index.html" class="btn secondary">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    <span>Être notifié à la sortie</span>
+                </a>
+            </div>
+            
+            <div style="margin-top: var(--space-3xl); color: var(--text-tertiary); font-size: var(--text-sm);">
+                <i class="fas fa-microchip" style="margin-right: 8px;"></i>
+                Technologie avancée • Développement en cours • Disponibilité prévue : Mars 2026
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.body.setAttribute('data-theme', savedTheme);
+        
+        // Animation pour le processus OCR
+        document.addEventListener('DOMContentLoaded', function() {
+            const steps = document.querySelectorAll('.ocr-step');
+            steps.forEach((step, index) => {
+                setTimeout(() => {
+                    step.style.transform = 'scale(1)';
+                    step.style.opacity = '1';
+                    step.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
+                }, index * 300);
+            });
+        });
+    </script>
+</body>
+</html>

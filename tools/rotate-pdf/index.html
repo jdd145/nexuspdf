@@ -1,0 +1,341 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rotation PDF - NexusPDF</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tourner les pages PDF - Bientôt disponible">
+    <meta name="theme-color" content="#6366f1">
+    
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Styles réutilisés depuis watermark-pdf avec adaptations */
+        .coming-soon-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-3xl) var(--space-md);
+            text-align: center;
+            background: var(--background);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .coming-soon-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 20%, rgba(168, 85, 247, 0.04) 0%, transparent 50%);
+            z-index: 0;
+        }
+        
+        .coming-soon-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .feature-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto var(--space-2xl);
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: #3b82f6;
+            border: 2px solid var(--border);
+            animation: rotate 3s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .coming-soon-title {
+            font-size: var(--text-4xl);
+            margin-bottom: var(--space-md);
+            color: var(--text);
+        }
+        
+        .coming-soon-subtitle {
+            font-size: var(--text-lg);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-xl);
+            line-height: 1.6;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            padding: var(--space-sm) var(--space-xl);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            margin-bottom: var(--space-2xl);
+            box-shadow: var(--shadow);
+            font-size: var(--text-lg);
+        }
+        
+        .message-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+            box-shadow: var(--shadow);
+        }
+        
+        .message-box h3 {
+            color: #3b82f6;
+            margin-bottom: var(--space-md);
+            font-size: var(--text-xl);
+        }
+        
+        .message-box p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: var(--space-md);
+        }
+        
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin: var(--space-2xl) 0;
+            text-align: left;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--surface-secondary);
+            border-radius: var(--radius-lg);
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .feature-item i {
+            color: #8b5cf6;
+            font-size: 1.5rem;
+            margin-top: 2px;
+        }
+        
+        .feature-item h4 {
+            color: var(--text);
+            margin-bottom: var(--space-xs);
+        }
+        
+        .feature-item p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin-top: var(--space-2xl);
+        }
+        
+        .rotation-demo {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-xl);
+            margin: var(--space-2xl) 0;
+            flex-wrap: wrap;
+        }
+        
+        .rotation-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .rotation-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        @media (min-width: 768px) {
+            .cta-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+            
+            .coming-soon-title {
+                font-size: var(--text-5xl);
+            }
+            
+            .feature-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .feature-item {
+                flex: 1;
+                min-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../../index.html" class="nav-logo">
+                <i class="fas fa-cube" aria-hidden="true"></i>
+                <span>Nexus<span class="logo-highlight">PDF</span></span>
+            </a>
+            
+            <a href="../../index.html#tools" class="nav-btn" role="button">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                <span>Retour aux outils</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="coming-soon-container">
+        <div class="coming-soon-content">
+            <div class="feature-icon">
+                <i class="fas fa-sync-alt"></i>
+            </div>
+            
+            <div class="status-badge">En développement</div>
+            
+            <h1 class="coming-soon-title">Rotation PDF</h1>
+            <p class="coming-soon-subtitle">
+                Tournez, retournez et ajustez l'orientation des pages de vos documents PDF avec précision.
+            </p>
+            
+            <div class="message-box">
+                <h3><i class="fas fa-tools" style="margin-right: 10px;"></i>Outil en cours de finalisation</h3>
+                <p>
+                    Nous perfectionnons cet outil pour garantir une rotation précise et fluide de vos pages PDF.
+                    Disponibilité prévue prochainement.
+                </p>
+                <p>
+                    <strong>Progression :</strong> 65% • <strong>Version prévue :</strong> 1.0
+                </p>
+            </div>
+            
+            <!-- Démo visuelle -->
+            <div class="rotation-demo">
+                <div class="rotation-item">
+                    <div class="rotation-icon">
+                        <i class="fas fa-redo"></i>
+                    </div>
+                    <span>Rotation 90°</span>
+                </div>
+                <div class="rotation-item">
+                    <div class="rotation-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <span>Rotation -90°</span>
+                </div>
+                <div class="rotation-item">
+                    <div class="rotation-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <span>Rotation 180°</span>
+                </div>
+            </div>
+            
+            <h3 style="text-align: center; margin-bottom: var(--space-lg); color: var(--text);">
+                Fonctionnalités à venir
+            </h3>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <i class="fas fa-rotate-right"></i>
+                    <div>
+                        <h4>Rotation par page</h4>
+                        <p>Tournez des pages individuelles ou des sélections spécifiques</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <i class="fas fa-layer-group"></i>
+                    <div>
+                        <h4>Rotation par lot</h4>
+                        <p>Appliquez la même rotation à plusieurs pages simultanément</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <i class="fas fa-eye"></i>
+                    <div>
+                        <h4>Aperçu en temps réel</h4>
+                        <p>Visualisez les changements avant d'appliquer les rotations</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <h4>Traitement local</h4>
+                        <p>Vos fichiers ne quittent jamais votre appareil</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="message-box" style="background: rgba(59, 130, 246, 0.05); border-color: rgba(59, 130, 246, 0.2);">
+                <h3 style="color: #3b82f6;">
+                    <i class="fas fa-clock" style="margin-right: 10px;"></i>En attendant...
+                </h3>
+                <p>
+                    Nous nous excusons pour le délai. Pour garantir la qualité et la sécurité de cet outil,
+                    nous prenons le temps nécessaire au développement.
+                </p>
+                <p>
+                    Découvrez nos autres outils PDF entièrement fonctionnels en attendant cette fonctionnalité.
+                </p>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="../../index.html#tools" class="btn primary">
+                    <i class="fas fa-tools" aria-hidden="true"></i>
+                    <span>Explorer les outils disponibles</span>
+                </a>
+                <a href="../../index.html" class="btn secondary">
+                    <i class="fas fa-home" aria-hidden="true"></i>
+                    <span>Retour à l'accueil</span>
+                </a>
+            </div>
+            
+            <div style="margin-top: var(--space-3xl); color: var(--text-tertiary); font-size: var(--text-sm);">
+                <i class="fas fa-code-branch" style="margin-right: 8px;"></i>
+                Développement actif • Prochaine mise à jour : Février 2026
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.body.setAttribute('data-theme', savedTheme);
+    </script>
+</body>
+</html>

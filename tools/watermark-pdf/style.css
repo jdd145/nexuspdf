@@ -1,0 +1,32 @@
+ /* Réutilisation du style principal */
+/* Ce fichier est optionnel car on importe le style principal */
+
+/* Styles supplémentaires spécifiques */
+.tool-header {
+    text-align: center;
+    padding: var(--space-3xl) var(--space-md);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.tool-header h1 {
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-md);
+}
+
+.tool-status {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff6b6b, #ffa726);
+    color: white;
+    padding: var(--space-xs) var(--space-lg);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin-bottom: var(--space-xl);
+}
+
+.coming-soon-illustration {
+    max-width: 300px;
+    margin: 0 auto var(--space-2xl);
+    opacity: 0.8;
+}
