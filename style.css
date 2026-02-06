@@ -1,4 +1,5 @@
-/* style.css - Version mobile-first optimisée */
+/* style.css - Version complète avec toutes les modifications */
+
 /* Variables CSS pour le thème */
 :root {
     /* Couleurs primaires */
@@ -584,10 +585,10 @@ a:hover, a:focus {
     text-align: center;
 }
 
-/* Hero Visual pour mobile */
+/* Hero Visual avec 9 outils flottants */
 .hero-visual {
     position: relative;
-    height: 280px;
+    height: 320px;
     order: 1;
     margin-bottom: var(--space-xl);
 }
@@ -596,50 +597,85 @@ a:hover, a:focus {
     position: absolute;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius-xl);
-    width: 90px;
-    height: 90px;
+    border-radius: var(--radius-lg);
+    width: 70px;
+    height: 70px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     color: var(--text);
     font-weight: 600;
-    font-size: var(--text-sm);
+    font-size: 0.7rem;
     box-shadow: var(--shadow);
     transition: all var(--transition-base);
     z-index: 2;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
+    text-align: center;
+    padding: var(--space-xs);
+    line-height: 1.2;
 }
 
 .floating-card i {
-    font-size: 2rem;
-    margin-bottom: var(--space-xs);
+    font-size: 1.4rem;
+    margin-bottom: 4px;
 }
 
+/* Positions pour 9 cartes - Disposition harmonieuse */
 .card-1 {
     top: 10%;
     left: 5%;
-    animation: float 6s ease-in-out infinite;
+    animation: float 8s ease-in-out infinite;
 }
 
 .card-2 {
     top: 5%;
-    right: 5%;
-    animation: float 6s ease-in-out infinite 1s;
+    left: 35%;
+    animation: float 8s ease-in-out infinite 0.5s;
 }
 
 .card-3 {
-    bottom: 15%;
-    left: 15%;
-    animation: float 6s ease-in-out infinite 2s;
+    top: 10%;
+    right: 5%;
+    animation: float 8s ease-in-out infinite 1s;
 }
 
 .card-4 {
+    top: 40%;
+    left: 10%;
+    animation: float 8s ease-in-out infinite 1.5s;
+}
+
+.card-5 {
+    top: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: float 8s ease-in-out infinite 2s;
+}
+
+.card-6 {
+    top: 40%;
+    right: 10%;
+    animation: float 8s ease-in-out infinite 2.5s;
+}
+
+.card-7 {
+    bottom: 15%;
+    left: 5%;
+    animation: float 8s ease-in-out infinite 3s;
+}
+
+.card-8 {
     bottom: 10%;
+    left: 35%;
+    animation: float 8s ease-in-out infinite 3.5s;
+}
+
+.card-9 {
+    bottom: 15%;
     right: 5%;
-    animation: float 6s ease-in-out infinite 3s;
+    animation: float 8s ease-in-out infinite 4s;
 }
 
 .hero-orb {
@@ -852,15 +888,7 @@ section {
     color: white;
 }
 
-.tool-corner {
-    position: absolute;
-    top: var(--space-lg);
-    right: var(--space-lg);
-    color: var(--secondary);
-    opacity: 0.7;
-    z-index: 1;
-    font-size: 1rem;
-}
+/* Cadenas retiré - Suppression de .tool-corner */
 
 /* Badge nouveau */
 .tool-card.new-tool::after {
@@ -1207,11 +1235,6 @@ footer {
     font-size: var(--text-sm);
 }
 
-.footer-note i {
-    color: var(--accent);
-    margin: 0 var(--space-xs);
-}
-
 /* Back to top button */
 .back-to-top {
     position: fixed;
@@ -1263,10 +1286,13 @@ footer {
 /* Animations */
 @keyframes float {
     0%, 100% { 
-        transform: translateY(0); 
+        transform: translateY(0) rotate(0deg); 
     }
-    50% { 
-        transform: translateY(-15px); 
+    25% { 
+        transform: translateY(-12px) rotate(1deg); 
+    }
+    75% { 
+        transform: translateY(8px) rotate(-1deg); 
     }
 }
 
@@ -1333,6 +1359,32 @@ footer {
         width: auto;
         min-width: 200px;
     }
+    
+    /* Hero Visual tablette */
+    .hero-visual {
+        height: 400px;
+    }
+    
+    .floating-card {
+        width: 85px;
+        height: 85px;
+        font-size: 0.8rem;
+    }
+    
+    .floating-card i {
+        font-size: 1.8rem;
+    }
+    
+    /* Ajustement positions tablette */
+    .card-1 { top: 15%; left: 8%; }
+    .card-2 { top: 10%; left: 38%; }
+    .card-3 { top: 15%; right: 8%; }
+    .card-4 { top: 45%; left: 12%; }
+    .card-5 { top: 40%; left: 50%; }
+    .card-6 { top: 45%; right: 12%; }
+    .card-7 { bottom: 20%; left: 8%; }
+    .card-8 { bottom: 15%; left: 38%; }
+    .card-9 { bottom: 20%; right: 8%; }
     
     .tools-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1441,14 +1493,33 @@ footer {
     .hero-visual {
         order: 2;
         flex: 1;
-        height: 400px;
+        height: 500px;
         margin-bottom: 0;
     }
     
+    /* Hero Visual desktop */
     .floating-card {
-        width: 120px;
-        height: 120px;
+        width: 100px;
+        height: 100px;
+        font-size: 0.9rem;
+        border-radius: var(--radius-xl);
     }
+    
+    .floating-card i {
+        font-size: 2.2rem;
+        margin-bottom: 6px;
+    }
+    
+    /* Ajustement positions desktop */
+    .card-1 { top: 20%; left: 10%; }
+    .card-2 { top: 15%; left: 40%; }
+    .card-3 { top: 20%; right: 10%; }
+    .card-4 { top: 50%; left: 15%; }
+    .card-5 { top: 45%; left: 50%; }
+    .card-6 { top: 50%; right: 15%; }
+    .card-7 { bottom: 25%; left: 10%; }
+    .card-8 { bottom: 20%; left: 40%; }
+    .card-9 { bottom: 25%; right: 10%; }
     
     .hero-orb {
         width: 300px;
@@ -1497,6 +1568,34 @@ footer {
     .tool-card {
         padding: var(--space-2xl);
     }
+}
+
+/* Pour les très petits mobiles */
+@media (max-width: 360px) {
+    .hero-visual {
+        height: 280px;
+    }
+    
+    .floating-card {
+        width: 60px;
+        height: 60px;
+        font-size: 0.65rem;
+    }
+    
+    .floating-card i {
+        font-size: 1.2rem;
+    }
+    
+    /* Ajustement positions très petits écrans */
+    .card-1 { top: 8%; left: 3%; }
+    .card-2 { top: 5%; left: 33%; }
+    .card-3 { top: 8%; right: 3%; }
+    .card-4 { top: 38%; left: 8%; }
+    .card-5 { top: 33%; left: 50%; }
+    .card-6 { top: 38%; right: 8%; }
+    .card-7 { bottom: 12%; left: 3%; }
+    .card-8 { bottom: 8%; left: 33%; }
+    .card-9 { bottom: 12%; right: 3%; }
 }
 
 /* High DPI Screens */
@@ -1580,13 +1679,13 @@ footer {
     }
     
     .floating-card {
-        width: 70px;
-        height: 70px;
-        font-size: var(--text-xs);
+        width: 60px;
+        height: 60px;
+        font-size: 0.65rem;
     }
     
     .floating-card i {
-        font-size: 1.5rem;
+        font-size: 1.2rem;
     }
 }
 
@@ -1601,6 +1700,15 @@ footer {
 .touch-device .feature-card:active,
 .touch-device .floating-card:active {
     transform: scale(0.98);
+}
+
+/* Pour éviter les chevauchements au hover sur desktop */
+@media (hover: hover) and (min-width: 768px) {
+    .floating-card:hover {
+        transform: translateY(-10px) scale(1.1);
+        box-shadow: var(--shadow-lg);
+        z-index: 10;
+    }
 }
 
 /* Focus styles for accessibility */
