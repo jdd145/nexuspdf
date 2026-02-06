@@ -1,4 +1,4 @@
-/* style.css - Version complète avec toutes les modifications */
+/* style.css - Version avec animation de texte élégante */
 
 /* Variables CSS pour le thème */
 :root {
@@ -585,110 +585,145 @@ a:hover, a:focus {
     text-align: center;
 }
 
-/* Hero Visual avec 9 outils flottants */
+/* =========================================== */
+/* NOUVELLE SECTION : ANIMATION DE TEXTE CARROUSEL */
+/* =========================================== */
+
 .hero-visual {
     position: relative;
-    height: 320px;
+    height: 300px;
     order: 1;
     margin-bottom: var(--space-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.floating-card {
-    position: absolute;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    width: 70px;
-    height: 70px;
+.text-carousel-container {
+    width: 100%;
+    max-width: 800px;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    color: var(--text);
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.text-carousel {
+    width: 100%;
+    height: 150px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-size: var(--text-2xl);
     font-weight: 600;
-    font-size: 0.7rem;
-    box-shadow: var(--shadow);
+    color: var(--text);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+    pointer-events: none;
+    padding: 0 var(--space-md);
+    line-height: 1.4;
+}
+
+.carousel-text.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Barre de progression */
+.carousel-progress {
+    width: 100%;
+    max-width: 300px;
+    height: 3px;
+    background: var(--surface-tertiary);
+    border-radius: var(--radius-full);
+    margin-top: var(--space-lg);
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: var(--gradient);
+    transform-origin: left;
+    animation: progress 4000ms linear infinite;
+}
+
+/* Contrôles du carrousel */
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+    width: 100%;
+}
+
+.carousel-prev,
+.carousel-next {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
     transition: all var(--transition-base);
-    z-index: 2;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
-    text-align: center;
-    padding: var(--space-xs);
-    line-height: 1.2;
+    color: var(--text);
 }
 
-.floating-card i {
-    font-size: 1.4rem;
-    margin-bottom: 4px;
+.carousel-prev:hover,
+.carousel-next:hover,
+.carousel-prev:focus,
+.carousel-next:focus {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    transform: translateY(-2px);
 }
 
-/* Positions pour 9 cartes - Disposition harmonieuse */
-.card-1 {
-    top: 10%;
-    left: 5%;
-    animation: float 8s ease-in-out infinite;
+.carousel-indicators {
+    display: flex;
+    gap: var(--space-sm);
 }
 
-.card-2 {
-    top: 5%;
-    left: 35%;
-    animation: float 8s ease-in-out infinite 0.5s;
+.carousel-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--surface-tertiary);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
-.card-3 {
-    top: 10%;
-    right: 5%;
-    animation: float 8s ease-in-out infinite 1s;
+.carousel-indicator.active {
+    background: var(--primary);
+    transform: scale(1.2);
 }
 
-.card-4 {
-    top: 40%;
-    left: 10%;
-    animation: float 8s ease-in-out infinite 1.5s;
-}
-
-.card-5 {
-    top: 35%;
-    left: 50%;
-    transform: translateX(-50%);
-    animation: float 8s ease-in-out infinite 2s;
-}
-
-.card-6 {
-    top: 40%;
-    right: 10%;
-    animation: float 8s ease-in-out infinite 2.5s;
-}
-
-.card-7 {
-    bottom: 15%;
-    left: 5%;
-    animation: float 8s ease-in-out infinite 3s;
-}
-
-.card-8 {
-    bottom: 10%;
-    left: 35%;
-    animation: float 8s ease-in-out infinite 3.5s;
-}
-
-.card-9 {
-    bottom: 15%;
-    right: 5%;
-    animation: float 8s ease-in-out infinite 4s;
-}
-
-.hero-orb {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 200px;
-    height: 200px;
-    background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
-    opacity: 0.1;
-    border-radius: 50%;
-    z-index: 1;
+.carousel-indicator:hover {
+    background: var(--primary-light);
 }
 
 .scroll-indicator {
@@ -887,8 +922,6 @@ section {
 .tool-card:focus .tool-arrow i {
     color: white;
 }
-
-/* Cadenas retiré - Suppression de .tool-corner */
 
 /* Badge nouveau */
 .tool-card.new-tool::after {
@@ -1283,16 +1316,16 @@ footer {
     transition: color var(--transition-base);
 }
 
-/* Animations */
-@keyframes float {
-    0%, 100% { 
-        transform: translateY(0) rotate(0deg); 
+/* =========================================== */
+/* ANIMATIONS POUR LE CARROUSEL */
+/* =========================================== */
+
+@keyframes progress {
+    0% {
+        transform: scaleX(0);
     }
-    25% { 
-        transform: translateY(-12px) rotate(1deg); 
-    }
-    75% { 
-        transform: translateY(8px) rotate(-1deg); 
+    100% {
+        transform: scaleX(1);
     }
 }
 
@@ -1320,6 +1353,10 @@ footer {
         opacity: 1;
     }
 }
+
+/* =========================================== */
+/* MEDIA QUERIES */
+/* =========================================== */
 
 /* Media Queries - Tablet */
 @media (min-width: 768px) {
@@ -1360,31 +1397,23 @@ footer {
         min-width: 200px;
     }
     
-    /* Hero Visual tablette */
+    /* Animation de texte - tablette */
     .hero-visual {
-        height: 400px;
+        height: 350px;
     }
     
-    .floating-card {
-        width: 85px;
-        height: 85px;
-        font-size: 0.8rem;
+    .text-carousel {
+        height: 180px;
     }
     
-    .floating-card i {
-        font-size: 1.8rem;
+    .carousel-text {
+        font-size: var(--text-3xl);
+        line-height: 1.3;
     }
     
-    /* Ajustement positions tablette */
-    .card-1 { top: 15%; left: 8%; }
-    .card-2 { top: 10%; left: 38%; }
-    .card-3 { top: 15%; right: 8%; }
-    .card-4 { top: 45%; left: 12%; }
-    .card-5 { top: 40%; left: 50%; }
-    .card-6 { top: 45%; right: 12%; }
-    .card-7 { bottom: 20%; left: 8%; }
-    .card-8 { bottom: 15%; left: 38%; }
-    .card-9 { bottom: 20%; right: 8%; }
+    .carousel-progress {
+        max-width: 400px;
+    }
     
     .tools-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1493,37 +1522,18 @@ footer {
     .hero-visual {
         order: 2;
         flex: 1;
-        height: 500px;
+        height: 400px;
         margin-bottom: 0;
     }
     
-    /* Hero Visual desktop */
-    .floating-card {
-        width: 100px;
-        height: 100px;
-        font-size: 0.9rem;
-        border-radius: var(--radius-xl);
+    /* Animation de texte - desktop */
+    .text-carousel {
+        height: 200px;
     }
     
-    .floating-card i {
-        font-size: 2.2rem;
-        margin-bottom: 6px;
-    }
-    
-    /* Ajustement positions desktop */
-    .card-1 { top: 20%; left: 10%; }
-    .card-2 { top: 15%; left: 40%; }
-    .card-3 { top: 20%; right: 10%; }
-    .card-4 { top: 50%; left: 15%; }
-    .card-5 { top: 45%; left: 50%; }
-    .card-6 { top: 50%; right: 15%; }
-    .card-7 { bottom: 25%; left: 10%; }
-    .card-8 { bottom: 20%; left: 40%; }
-    .card-9 { bottom: 25%; right: 10%; }
-    
-    .hero-orb {
-        width: 300px;
-        height: 300px;
+    .carousel-text {
+        font-size: var(--text-4xl);
+        line-height: 1.2;
     }
     
     .hero-buttons {
@@ -1560,6 +1570,10 @@ footer {
         font-size: 3.5rem;
     }
     
+    .carousel-text {
+        font-size: var(--text-5xl);
+    }
+    
     .tools-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: var(--space-2xl);
@@ -1573,34 +1587,30 @@ footer {
 /* Pour les très petits mobiles */
 @media (max-width: 360px) {
     .hero-visual {
-        height: 280px;
+        height: 250px;
     }
     
-    .floating-card {
-        width: 60px;
-        height: 60px;
-        font-size: 0.65rem;
+    .text-carousel {
+        height: 120px;
     }
     
-    .floating-card i {
-        font-size: 1.2rem;
+    .carousel-text {
+        font-size: var(--text-xl);
     }
     
-    /* Ajustement positions très petits écrans */
-    .card-1 { top: 8%; left: 3%; }
-    .card-2 { top: 5%; left: 33%; }
-    .card-3 { top: 8%; right: 3%; }
-    .card-4 { top: 38%; left: 8%; }
-    .card-5 { top: 33%; left: 50%; }
-    .card-6 { top: 38%; right: 8%; }
-    .card-7 { bottom: 12%; left: 3%; }
-    .card-8 { bottom: 8%; left: 33%; }
-    .card-9 { bottom: 12%; right: 3%; }
+    .carousel-controls {
+        gap: var(--space-md);
+    }
+    
+    .carousel-prev,
+    .carousel-next {
+        width: 36px;
+        height: 36px;
+    }
 }
 
 /* High DPI Screens */
 @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-    .floating-card,
     .tool-card,
     .feature-card {
         border-width: 0.5px;
@@ -1613,7 +1623,9 @@ footer {
     .nav-toggle,
     .scroll-indicator,
     .back-to-top,
-    .footer-social {
+    .footer-social,
+    .carousel-controls,
+    .carousel-progress {
         display: none !important;
     }
     
@@ -1645,6 +1657,14 @@ footer {
     
     html {
         scroll-behavior: auto;
+    }
+    
+    .carousel-text {
+        transition: none !important;
+    }
+    
+    .progress-bar {
+        animation: none !important;
     }
 }
 
@@ -1678,37 +1698,34 @@ footer {
         height: 200px;
     }
     
-    .floating-card {
-        width: 60px;
-        height: 60px;
-        font-size: 0.65rem;
+    .text-carousel {
+        height: 120px;
     }
     
-    .floating-card i {
-        font-size: 1.2rem;
+    .carousel-text {
+        font-size: var(--text-lg);
     }
 }
 
 /* Touch device optimizations */
 .touch-device .tool-card:hover,
-.touch-device .feature-card:hover,
-.touch-device .floating-card:hover {
+.touch-device .feature-card:hover {
     transform: none;
 }
 
 .touch-device .tool-card:active,
-.touch-device .feature-card:active,
-.touch-device .floating-card:active {
+.touch-device .feature-card:active {
     transform: scale(0.98);
 }
 
-/* Pour éviter les chevauchements au hover sur desktop */
-@media (hover: hover) and (min-width: 768px) {
-    .floating-card:hover {
-        transform: translateY(-10px) scale(1.1);
-        box-shadow: var(--shadow-lg);
-        z-index: 10;
-    }
+.touch-device .carousel-prev:hover,
+.touch-device .carousel-next:hover {
+    transform: none;
+}
+
+.touch-device .carousel-prev:active,
+.touch-device .carousel-next:active {
+    transform: scale(0.95);
 }
 
 /* Focus styles for accessibility */

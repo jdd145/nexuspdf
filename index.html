@@ -106,44 +106,24 @@
             </div>
             
             <div class="hero-visual animate__animated animate__fadeIn">
-                <!-- 9 outils flottants -->
-                <div class="floating-card card-1">
-                    <i class="fas fa-signature" aria-hidden="true"></i>
-                    <span>Signer</span>
+                <!-- Animation de texte élégante à la place des cartes flottantes -->
+                <div class="text-carousel-container">
+                    <div class="text-carousel" id="textCarousel">
+                        <!-- Les textes seront injectés par JavaScript -->
+                    </div>
+                    <div class="carousel-progress">
+                        <div class="progress-bar"></div>
+                    </div>
+                    <div class="carousel-controls">
+                        <button class="carousel-prev" aria-label="Phrase précédente">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="carousel-indicators"></div>
+                        <button class="carousel-next" aria-label="Phrase suivante">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
                 </div>
-                <div class="floating-card card-2">
-                    <i class="fas fa-object-group" aria-hidden="true"></i>
-                    <span>Fusionner</span>
-                </div>
-                <div class="floating-card card-3">
-                    <i class="fas fa-cut" aria-hidden="true"></i>
-                    <span>Séparer</span>
-                </div>
-                <div class="floating-card card-4">
-                    <i class="fas fa-compress" aria-hidden="true"></i>
-                    <span>Compresser</span>
-                </div>
-                <div class="floating-card card-5">
-                    <i class="fas fa-file-image" aria-hidden="true"></i>
-                    <span>PDF → Img</span>
-                </div>
-                <div class="floating-card card-6">
-                    <i class="fas fa-file-pdf" aria-hidden="true"></i>
-                    <span>Img → PDF</span>
-                </div>
-                <div class="floating-card card-7">
-                    <i class="fas fa-water" aria-hidden="true"></i>
-                    <span>Filigrane</span>
-                </div>
-                <div class="floating-card card-8">
-                    <i class="fas fa-sync-alt" aria-hidden="true"></i>
-                    <span>Tourner</span>
-                </div>
-                <div class="floating-card card-9">
-                    <i class="fas fa-eye" aria-hidden="true"></i>
-                    <span>OCR</span>
-                </div>
-                <div class="hero-orb" aria-hidden="true"></div>
             </div>
         </div>
         
@@ -443,6 +423,22 @@
     </button>
 
     <script>
+        // TEXTE POUR LE CARROUSEL - 12 PHRASES PROFESSIONNELLES
+        const carouselTexts = [
+            "Signez vos documents PDF en toute sécurité",
+            "Fusionnez plusieurs PDF en un seul fichier",
+            "Séparez les pages d'un PDF selon vos besoins",
+            "Compressez vos PDF sans perte de qualité visible",
+            "Convertissez PDF en images haute résolution",
+            "Transformez vos images en documents PDF",
+            "Ajoutez des filigranes texte ou image",
+            "Tournez et orientez les pages de vos PDF",
+            "Extrayez le texte des PDF scannés (OCR)",
+            "Traitement 100% local - Aucun envoi de données",
+            "Aucune limite de taille - Illimité et gratuit",
+            "Technologie WebAssembly pour une vitesse maximale"
+        ];
+
         // GESTION DU THÈME
         document.addEventListener('DOMContentLoaded', function() {
             const themeButton = document.getElementById('themeToggle');
@@ -583,13 +579,179 @@
                 observer.observe(el);
             });
             
+            // =============================================
+            // NOUVEAU : ANIMATION DE TEXTE CARROUSEL
+            // =============================================
+            function initTextCarousel() {
+                const carousel = document.getElementById('textCarousel');
+                const indicatorsContainer = document.querySelector('.carousel-indicators');
+                const prevBtn = document.querySelector('.carousel-prev');
+                const nextBtn = document.querySelector('.carousel-next');
+                const progressBar = document.querySelector('.progress-bar');
+                
+                let currentIndex = 0;
+                let interval = null;
+                const intervalDuration = 4000; // 4 secondes par phrase
+                
+                // Choisir un index de départ aléatoire
+                currentIndex = Math.floor(Math.random() * carouselTexts.length);
+                
+                // Créer les éléments du carrousel
+                carouselTexts.forEach((text, index) => {
+                    // Créer l'élément texte
+                    const textElement = document.createElement('div');
+                    textElement.className = 'carousel-text';
+                    textElement.textContent = text;
+                    textElement.setAttribute('aria-hidden', 'true');
+                    
+                    // Créer l'indicateur
+                    const indicator = document.createElement('button');
+                    indicator.className = 'carousel-indicator';
+                    indicator.setAttribute('aria-label', `Aller à la phrase ${index + 1}`);
+                    indicator.setAttribute('data-index', index);
+                    
+                    // Ajouter les éléments
+                    carousel.appendChild(textElement);
+                    indicatorsContainer.appendChild(indicator);
+                    
+                    // Événement pour les indicateurs
+                    indicator.addEventListener('click', () => {
+                        goToSlide(index);
+                    });
+                });
+                
+                // Mettre à jour l'affichage
+                function updateCarousel() {
+                    // Mettre à jour les textes
+                    document.querySelectorAll('.carousel-text').forEach((textEl, index) => {
+                        textEl.classList.remove('active');
+                        textEl.setAttribute('aria-hidden', 'true');
+                        if (index === currentIndex) {
+                            textEl.classList.add('active');
+                            textEl.setAttribute('aria-hidden', 'false');
+                        }
+                    });
+                    
+                    // Mettre à jour les indicateurs
+                    document.querySelectorAll('.carousel-indicator').forEach((indicator, index) => {
+                        indicator.classList.remove('active');
+                        if (index === currentIndex) {
+                            indicator.classList.add('active');
+                        }
+                    });
+                    
+                    // Réinitialiser la barre de progression
+                    if (progressBar) {
+                        progressBar.style.animation = 'none';
+                        void progressBar.offsetWidth; // Trigger reflow
+                        progressBar.style.animation = `progress ${intervalDuration}ms linear`;
+                    }
+                }
+                
+                // Aller à une slide spécifique
+                function goToSlide(index) {
+                    currentIndex = index;
+                    if (currentIndex >= carouselTexts.length) currentIndex = 0;
+                    if (currentIndex < 0) currentIndex = carouselTexts.length - 1;
+                    
+                    updateCarousel();
+                    resetInterval();
+                }
+                
+                // Slide suivante
+                function nextSlide() {
+                    currentIndex = (currentIndex + 1) % carouselTexts.length;
+                    updateCarousel();
+                }
+                
+                // Slide précédente
+                function prevSlide() {
+                    currentIndex = (currentIndex - 1 + carouselTexts.length) % carouselTexts.length;
+                    updateCarousel();
+                }
+                
+                // Réinitialiser l'intervalle
+                function resetInterval() {
+                    if (interval) clearInterval(interval);
+                    interval = setInterval(nextSlide, intervalDuration);
+                }
+                
+                // Événements
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        prevSlide();
+                        resetInterval();
+                    });
+                }
+                
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        nextSlide();
+                        resetInterval();
+                    });
+                }
+                
+                // Pause au survol
+                carousel.addEventListener('mouseenter', () => {
+                    if (interval) clearInterval(interval);
+                    if (progressBar) {
+                        progressBar.style.animationPlayState = 'paused';
+                    }
+                });
+                
+                carousel.addEventListener('mouseleave', () => {
+                    resetInterval();
+                    if (progressBar) {
+                        progressBar.style.animationPlayState = 'running';
+                    }
+                });
+                
+                // Initialiser
+                updateCarousel();
+                resetInterval();
+                
+                // Pour les appareils tactiles
+                let touchStartX = 0;
+                let touchEndX = 0;
+                
+                carousel.addEventListener('touchstart', (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+                
+                carousel.addEventListener('touchend', (e) => {
+                    touchEndX = e.changedTouches[0].screenX;
+                    handleSwipe();
+                }, { passive: true });
+                
+                function handleSwipe() {
+                    const swipeThreshold = 50;
+                    const diff = touchStartX - touchEndX;
+                    
+                    if (Math.abs(diff) > swipeThreshold) {
+                        if (diff > 0) {
+                            // Swipe gauche -> suivant
+                            nextSlide();
+                        } else {
+                            // Swipe droite -> précédent
+                            prevSlide();
+                        }
+                        resetInterval();
+                    }
+                }
+            }
+            
+            // Initialiser le carrousel
+            initTextCarousel();
+            
             // EFFET PARALLAXE (seulement sur desktop)
             if (window.innerWidth > 768) {
                 window.addEventListener('mousemove', (e) => {
                     const x = e.clientX / window.innerWidth;
                     const y = e.clientY / window.innerHeight;
                     
-                    document.querySelectorAll('.how-orb, .hero-orb').forEach((orb, index) => {
+                    document.querySelectorAll('.how-orb').forEach((orb, index) => {
                         const speed = 0.02 * (index + 1);
                         orb.style.transform = `translate(${x * speed * 100}px, ${y * speed * 100}px)`;
                     });
